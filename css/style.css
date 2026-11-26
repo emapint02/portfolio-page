@@ -2,17 +2,27 @@
    1. FARBVARIABLEN (Dracula Dark Theme: Fokus auf Lila, Orange und Gelb)
    ========================================================================== */
 :root {
-  --bg-primary: #282a36;       /* Dracula Background */
-  --bg-secondary: #44475a;     /* Dracula Selection (Karten-Hintergrund) */
+  --bg-primary: #282a36;
+  /* Dracula Background */
+  --bg-secondary: #44475a;
+  /* Dracula Selection (Karten-Hintergrund) */
   --bg-header: rgba(40, 42, 54, 0.95);
-  --bg-badge: #282a36;         /* Dunkler Hintergrund für kleine Badges */
-  --text-primary: #f8f8f2;     /* Dracula Foreground (Haupttext) */
-  --text-muted: #cbd5e1;       /* Ruhiges Hellgrau für Fliesstext */
-  --accent-purple: #bd93f9;    /* Dracula Purple */
-  --accent-orange: #ffb86c;    /* Dracula Orange */
-  --accent-yellow: #f1fa8c;    /* Dracula Yellow */
-  --accent-red: #ff5555;       /* Dracula Red (nur für Formular-Fehler) */
-  --border-color: #6272a4;     /* Dracula Comment (Rahmenfarbe) */
+  --bg-badge: #282a36;
+  /* Dunkler Hintergrund für kleine Badges */
+  --text-primary: #f8f8f2;
+  /* Dracula Foreground (Haupttext) */
+  --text-muted: #cbd5e1;
+  /* Ruhiges Hellgrau für Fliesstext */
+  --accent-purple: #bd93f9;
+  /* Dracula Purple */
+  --accent-orange: #ffb86c;
+  /* Dracula Orange */
+  --accent-yellow: #f1fa8c;
+  /* Dracula Yellow */
+  --accent-red: #ff5555;
+  /* Dracula Red (nur für Formular-Fehler) */
+  --border-color: #6272a4;
+  /* Dracula Comment (Rahmenfarbe) */
   --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   --radius: 8px;
 }
@@ -371,6 +381,30 @@ html[data-theme="light"] .btn-yellow {
   margin-top: 1rem;
   min-height: 220px;
   box-shadow: var(--card-shadow);
+  position: relative;
+}
+
+.skill-bar {
+  cursor: pointer;
+}
+
+.skill-bar:hover {
+  opacity: 0.85;
+}
+
+.chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 .loading-text {

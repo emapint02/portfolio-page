@@ -58,6 +58,10 @@ export function initSkillsChart() {
     // Lade-Hinweis aus dem HTML entfernen
     container.html('');
 
+    const tooltip = container
+        .append('div')
+        .attr('class', 'chart-tooltip');
+
     // Responsives SVG über viewBox erstellen (skaliert ohne Overflow auf Mobile)
 
     const width = 700;
@@ -100,10 +104,27 @@ export function initSkillsChart() {
         .attr('class', 'skill-bar')
         .attr('x', 0)
         .attr('y', (d) => yScale(d.name))
-        .attr('width', (d) => xScale(d.level))
+        .attr('width', 0)
         .attr('height', yScale.bandwidth())
         .attr('rx', 6)
-        .attr('fill', (d) => colorScale(d.category));
+        .attr('fill', (d) => colorScale(d.category))
+        .on('mouseenter', (event, d) => {
+            tooltip
+                .style('opacity', 1)
+                .text(`${d.name} (${d.category}): ${d.level}%`);
+        })
+        .on('mousemove', (event) => {
+            const [x, y] = d3.pointer(event, container.node());
+            tooltip
+                .style('left', `${x + 14}px`)
+                .style('top', `${y - 28}px`);
+        })
+        .on('mouseleave', () => {
+            tooltip.style('opacity', 0)
+        })
+        .transition()
+        .duration(700)
+        .attr('width', (d) => xScale(d.level));
 
     // Linke Y-Achse (Technologie-Namen)
     const yAxis = d3.axisLeft(yScale).tickSize(0).tickPadding(10);
