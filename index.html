@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="de" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio von Emanuele Pintarelli – Cloud Engineer und Student B.Sc. Digital Business und AI an der BFH.">
+  <meta name="description"
+    content="Portfolio von Emanuele Pintarelli – Cloud Engineer und Student B.Sc. Digital Business und AI an der BFH.">
   <title>Emanuele Pintarelli | Portfolio</title>
 
-  <!-- Zentrales externes Stylesheet -->
   <link rel="stylesheet" href="./css/style.css">
 </head>
+
 <body>
-  <!-- Skip to content Link -->
   <a class="skip-link" href="#main-content">Direkt zum Inhalt springen</a>
 
-  <!-- Kopfbereich und Navigation -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#about" class="logo" data-target="about">&lt;EP/&gt;</a>
+      <a href="#about" class="logo" data-target="about"><EP/></a>
 
       <nav class="site-nav" id="main-nav">
         <ul class="nav-list">
@@ -35,7 +35,7 @@
     </div>
   </header>
 
-  <!-- Hauptinhalt -->
+  <!-- Unteransichten werden über data-target und .hidden in main.js umgeschaltet -->
   <main id="main-content">
 
     <!-- 1. STARTSEITE: ÜBER MICH -->
@@ -45,11 +45,10 @@
           <p class="subtitle">Cloud Engineer / Operator und B.Sc. Digital Business und AI (BFH)</p>
           <h1>Hi, ich bin <span class="accent">Emanuele Pintarelli</span>.</h1>
           <p>
-            Ich entwerfe skalierbare Cloud-Infrastrukturen, automatisiere Prozesse und verbinde 
+            Ich entwerfe skalierbare Cloud-Infrastrukturen, automatisiere Prozesse und verbinde
             moderne Cloud-Native-Architekturen mit Web- und AI-Technologien.
           </p>
 
-          <!-- 2x2 Raster: Oben Beruf & Ausbildung, darunter My GitHub & Kontakt -->
           <div class="hero-buttons">
             <a href="#experience" class="btn btn-purple" data-target="experience">Beruf und Skills</a>
             <a href="#education" class="btn btn-orange" data-target="education">Ausbildung und Module</a>
@@ -58,13 +57,9 @@
           </div>
         </div>
 
-        <!-- Kurzprofil mit Bild und Beschreibungsliste -->
         <aside class="profile-card">
           <div class="profile-header">
-            <img 
-              src="./assets/images/profilbild.jpg" 
-              alt="Porträt von Emanuele Pintarelli" 
-              class="profile-img">
+            <img src="./assets/images/profilbild.jpg" alt="Porträt von Emanuele Pintarelli" class="profile-img">
             <h2>Kurzprofil</h2>
           </div>
 
@@ -105,7 +100,7 @@
               <h3>Cloud Operations Engineer</h3>
               <p class="station-sub">Nexplore AG</p>
               <p>
-                Aufbau, Standardisierung und Betrieb von Cloud-Native-Plattformen (Azure / AKS), 
+                Aufbau, Standardisierung und Betrieb von Cloud-Native-Plattformen (Azure / AKS),
                 Automatisierung via Infrastructure as Code sowie GitOps-Pipelines.
               </p>
             </div>
@@ -125,7 +120,7 @@
               <h3>System und DevOps Engineer</h3>
               <p class="station-sub">Dynasoft AG</p>
               <p>
-                Containerisierung von Applikationen mit Docker, Aufbau zentraler Monitoring-Stacks 
+                Containerisierung von Applikationen mit Docker, Aufbau zentraler Monitoring-Stacks
                 (Prometheus, Grafana, Loki) sowie Linux- und Netzwerk-Engineering.
               </p>
             </div>
@@ -159,10 +154,24 @@
           </article>
         </div>
 
-        <!-- D3.js Diagramm-Container -->
         <div class="skills-chart-wrapper">
           <h3>Kompetenz-Übersicht (Interaktive D3.js Visualisierung)</h3>
           <p>Darstellung meiner wichtigsten Praxis-Technologien nach Erfahrungsfokus:</p>
+
+          <!-- data-category muss exakt den Kategorien in js/charts.js entsprechen -->
+          <div id="skills-filters" class="chart-filters">
+            <button type="button" class="filter-btn is-active" data-category="Alle">Alle</button>
+            <button type="button" class="filter-btn" data-category="Cloud & Container">
+              <span class="legend-dot dot-purple"></span>Cloud & Container
+            </button>
+            <button type="button" class="filter-btn" data-category="IaC & Automation">
+              <span class="legend-dot dot-orange"></span>IaC & Automation
+            </button>
+            <button type="button" class="filter-btn" data-category="Linux & Monitoring">
+              <span class="legend-dot dot-yellow"></span>Linux & Monitoring
+            </button>
+          </div>
+
           <div id="skills-chart" class="chart-box">
             <p class="loading-text">Lade D3.js Skill-Diagramm...</p>
           </div>
@@ -177,7 +186,7 @@
 
         <h2>Ausbildungen, Module und Arbeiten</h2>
         <p>
-          Mein Bildungsweg aufgeteilt nach Stufen. Pro Karte sind die jeweiligen Module, Lerninhalte 
+          Mein Bildungsweg aufgeteilt nach Stufen. Pro Karte sind die jeweiligen Module, Lerninhalte
           sowie die darin realisierten Projekte und Praxisarbeiten dokumentiert:
         </p>
 
@@ -186,7 +195,8 @@
           <div class="stage-header">
             <h3>B.Sc. Digital Business und AI – Berner Fachhochschule (BFH)</h3>
             <p class="station-sub">Fachhochschule (Aktuell)</p>
-            <p>Berufsbegleitendes Bachelor-Studium mit Fokus auf AI, Data Engineering, Web-Architekturen und digitale Transformation.</p>
+            <p>Berufsbegleitendes Bachelor-Studium mit Fokus auf AI, Data Engineering, Web-Architekturen und digitale
+              Transformation.</p>
           </div>
           <div id="bfh-grid" class="projects-grid"></div>
           <nav id="bfh-pagination" class="pagination" aria-label="Seitennavigation BFH Module"></nav>
@@ -197,7 +207,8 @@
           <div class="stage-header">
             <h3>Dipl. Wirtschaftsinformatiker HF – HFTM</h3>
             <p class="station-sub">Höhere Fachschule (Abgeschlossen)</p>
-            <p>Praxisorientiertes Diplomstudium an der Schnittstelle zwischen IT-Architektur, Prozessmanagement und Betriebswirtschaft.</p>
+            <p>Praxisorientiertes Diplomstudium an der Schnittstelle zwischen IT-Architektur, Prozessmanagement und
+              Betriebswirtschaft.</p>
           </div>
           <div id="hftm-grid" class="projects-grid"></div>
           <nav id="hftm-pagination" class="pagination" aria-label="Seitennavigation HFTM Module"></nav>
@@ -208,7 +219,8 @@
           <div class="stage-header">
             <h3>Informatiker EFZ (Systemtechnik) – Berufslehre</h3>
             <p class="station-sub">Berufliche Grundbildung (Abgeschlossen)</p>
-            <p>Vierjährige Grundausbildung mit Schwerpunkt auf Enterprise-Server-Infrastrukturen, Virtualisierung, Netzwerk und Scripting.</p>
+            <p>Vierjährige Grundausbildung mit Schwerpunkt auf Enterprise-Server-Infrastrukturen, Virtualisierung,
+              Netzwerk und Scripting.</p>
           </div>
           <div id="efz-grid" class="projects-grid"></div>
           <nav id="efz-pagination" class="pagination" aria-label="Seitennavigation EFZ Module"></nav>
@@ -224,16 +236,14 @@
 
         <h2>Meine GitHub-Repositories (Live API)</h2>
         <p>
-          Öffentliche Code-Repositories und Studienprojekte direkt abgerufen über die 
+          Öffentliche Code-Repositories und Studienprojekte direkt abgerufen über die
           <strong>GitHub REST API</strong> (inkl. Zwischenspeicherung im Browser via <code>localStorage</code>):
         </p>
 
-        <!-- Profil-Statistik-Leiste -->
         <div id="github-profile-bar" class="github-bar">
           <p class="loading-text">Verbinde mit GitHub API...</p>
         </div>
 
-        <!-- Repository-Karten -->
         <div id="github-grid" class="projects-grid">
           <p class="loading-text">Lade öffentliche Repositories von GitHub...</p>
         </div>
@@ -246,8 +256,10 @@
         <button type="button" class="filter-btn back-btn" data-target="about">Zurück zur Übersicht</button>
 
         <h2>Kontakt</h2>
-        <p>Hast du Fragen zu meinem Werdegang, meinen Arbeiten oder möchtest dich vernetzen? Schreib mir eine Nachricht.</p>
+        <p>Hast du Fragen zu meinem Werdegang, meinen Arbeiten oder möchtest dich vernetzen? Schreib mir eine Nachricht.
+        </p>
 
+        <!-- novalidate: Browser-Popups deaktivieren, Validierung läuft über main.js -->
         <form id="contact-form" class="contact-form" novalidate>
           <div class="form-group">
             <label for="name">Name *</label>
@@ -275,7 +287,8 @@
 
           <div class="form-group">
             <label for="message">Nachricht *</label>
-            <textarea id="message" name="message" rows="5" required minlength="10" placeholder="Deine Nachricht..."></textarea>
+            <textarea id="message" name="message" rows="5" required minlength="10"
+              placeholder="Deine Nachricht..."></textarea>
             <span id="message-error" class="error-message"></span>
           </div>
 
@@ -287,18 +300,18 @@
 
   </main>
 
-  <!-- Fusszeile -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 Emanuele Pintarelli</p>
+      <p>© 2026 Emanuele Pintarelli</p>
       <ul class="footer-links">
         <li><a href="https://github.com/emapint02" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/emanuele-pintarelli-5b80ab237" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.linkedin.com/in/emanuele-pintarelli-5b80ab237" target="_blank"
+            rel="noopener">LinkedIn</a></li>
       </ul>
     </div>
   </footer>
 
-  <!-- JavaScript am Ende des Body einbinden -->
   <script type="module" src="./js/main.js"></script>
 </body>
+
 </html>
