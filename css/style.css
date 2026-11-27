@@ -1,23 +1,22 @@
 /* ==========================================================================
-   1. FARBVARIABLEN (Dracula Dark Theme: Fokus auf Lila, Orange und Gelb)
+   1. FARBVARIABLEN (Dracula Dark Theme & Light Theme)
    ========================================================================== */
 :root {
-  --bg-primary: #282a36;       /* Dracula Background */
-  --bg-secondary: #44475a;     /* Dracula Selection (Karten-Hintergrund) */
+  --bg-primary: #282a36;
+  --bg-secondary: #44475a;
   --bg-header: rgba(40, 42, 54, 0.95);
-  --bg-badge: #282a36;         /* Dunkler Hintergrund für kleine Badges */
-  --text-primary: #f8f8f2;     /* Dracula Foreground (Haupttext) */
-  --text-muted: #cbd5e1;       /* Ruhiges Hellgrau für Fliesstext */
-  --accent-purple: #bd93f9;    /* Dracula Purple */
-  --accent-orange: #ffb86c;    /* Dracula Orange */
-  --accent-yellow: #f1fa8c;    /* Dracula Yellow */
-  --accent-red: #ff5555;       /* Dracula Red (nur für Formular-Fehler) */
-  --border-color: #6272a4;     /* Dracula Comment (Rahmenfarbe) */
+  --bg-badge: #282a36;
+  --text-primary: #f8f8f2;
+  --text-muted: #cbd5e1;
+  --accent-purple: #bd93f9;
+  --accent-orange: #ffb86c;
+  --accent-yellow: #f1fa8c;
+  --accent-red: #ff5555;
+  --border-color: #6272a4;
   --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   --radius: 8px;
 }
 
-/* Helles Design: Ruhiger, seriöser Business/Tech-Look */
 html[data-theme="light"] {
   --bg-primary: #f1f5f9;
   --bg-secondary: #ffffff;
@@ -61,15 +60,14 @@ body {
 
 .section {
   padding: 3.5rem 0;
+  /* 140px ≈ Header + Footer, hält den Footer bei kurzen Unterseiten unten */
   min-height: calc(100vh - 140px);
 }
 
-/* Blendet nicht aktive Unteransichten aus */
 .hidden {
   display: none;
 }
 
-/* Typografie und Überschriften */
 h1,
 h2,
 h3,
@@ -107,7 +105,6 @@ img {
   display: block;
 }
 
-/* Skip-Link */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -190,7 +187,7 @@ img {
 }
 
 /* ==========================================================================
-   4. STARTSEITE: ÜBER MICH, 2x2 BUTTON-GRID UND PROFILBILD
+   4. STARTSEITE: HERO, BUTTONS UND PROFILBOX
    ========================================================================== */
 .hero-grid {
   display: grid;
@@ -211,7 +208,6 @@ img {
   color: var(--accent-purple);
 }
 
-/* 2x2 Raster: 2 Spalten nebeneinander, 2 Zeilen untereinander */
 .hero-buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -220,7 +216,6 @@ img {
   max-width: 480px;
 }
 
-/* Basis-Styling für alle 4 Buttons (gefüllt + sichtbarer Rahmen) */
 .btn {
   display: block;
   width: 100%;
@@ -240,34 +235,31 @@ img {
   opacity: 0.9;
 }
 
-/* Button 1 (Oben links): Lila gefüllt mit Rahmen */
 .btn-purple {
   background-color: var(--accent-purple);
   color: #282a36;
   border-color: #f8f8f2;
 }
 
-/* Button 2 (Oben rechts): Orange gefüllt mit Rahmen */
 .btn-orange {
   background-color: var(--accent-orange);
   color: #282a36;
   border-color: #f8f8f2;
 }
 
-/* Button 3 (Unten links): Gelb gefüllt mit Rahmen */
 .btn-yellow {
   background-color: var(--accent-yellow);
   color: #282a36;
   border-color: #f8f8f2;
 }
 
-/* Button 4 (Unten rechts): Dunkel gefüllt (Dracula Selection) mit Lila Rahmen */
 .btn-card {
   background-color: var(--bg-secondary);
   color: var(--accent-purple);
   border-color: var(--accent-purple);
 }
 
+/* Weisser Text für besseren Kontrast auf den dunkleren Light-Mode-Akzenten */
 html[data-theme="light"] .btn-purple,
 html[data-theme="light"] .btn-orange,
 html[data-theme="light"] .btn-yellow {
@@ -285,12 +277,10 @@ html[data-theme="light"] .btn-yellow {
   font-size: 1rem;
 }
 
-/* Zurück-Button auf den Unteransichten */
 .back-btn {
   margin-bottom: 1.5rem;
 }
 
-/* Kurzprofil-Box und Profilbild */
 .profile-card {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -371,6 +361,66 @@ html[data-theme="light"] .btn-yellow {
   margin-top: 1rem;
   min-height: 220px;
   box-shadow: var(--card-shadow);
+  /* Bezugspunkt für das absolut positionierte Tooltip */
+  position: relative;
+}
+
+/* D3-Filterleiste & Farblegende */
+.chart-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.filter-btn.is-active {
+  border-color: var(--accent-purple);
+  color: var(--accent-purple);
+}
+
+.legend-dot {
+  /* inline-block nötig, da <span> sonst width/height ignoriert */
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 0.45rem;
+}
+
+.dot-purple {
+  background-color: var(--accent-purple);
+}
+
+.dot-orange {
+  background-color: var(--accent-orange);
+}
+
+.dot-yellow {
+  background-color: var(--accent-yellow);
+}
+
+.skill-bar {
+  cursor: pointer;
+}
+
+.skill-bar:hover {
+  opacity: 0.85;
+}
+
+.chart-tooltip {
+  position: absolute;
+  /* Verhindert Hover-Flackern, wenn die Maus über das Tooltip fährt */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 .loading-text {
@@ -403,7 +453,6 @@ html[data-theme="light"] .btn-yellow {
   margin-bottom: 0.25rem;
 }
 
-/* Projekt- und Erfahrungs-Box innerhalb einer Modul-Karte */
 .module-project {
   background-color: var(--bg-badge);
   border-left: 3px solid var(--accent-orange);
@@ -440,14 +489,12 @@ html[data-theme="light"] .btn-yellow {
   cursor: not-allowed;
 }
 
-/* 2-spaltiges Grid für Karten auf dem Desktop */
 .projects-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
 }
 
-/* Einzelne Karte (Beruf, Modul und GitHub-Repos) */
 .project-card {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -483,7 +530,6 @@ html[data-theme="light"] .btn-yellow {
   font-weight: 500;
 }
 
-/* GitHub Profil-Leiste */
 .github-bar {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -498,7 +544,6 @@ html[data-theme="light"] .btn-yellow {
   box-shadow: var(--card-shadow);
 }
 
-/* Seitennavigation (Pagination) */
 .pagination {
   display: flex;
   justify-content: center;
