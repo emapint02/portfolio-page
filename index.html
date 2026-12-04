@@ -16,14 +16,16 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#about" class="logo" data-target="about"><EP/></a>
+      <a href="#about" class="logo" data-target="about">
+        <EP />
+      </a>
 
       <nav class="site-nav" id="main-nav">
         <ul class="nav-list">
           <li><a href="#about" class="nav-link active" data-target="about">Über mich</a></li>
           <li><a href="#experience" class="nav-link" data-target="experience">Berufserfahrung und Skills</a></li>
           <li><a href="#education" class="nav-link" data-target="education">Ausbildungen</a></li>
-          <li><a href="#github" class="nav-link" data-target="github">My GitHub</a></li>
+          <li><a href="#projects" class="nav-link" data-target="projects">Projekte</a></li>
           <li><a href="#contact" class="nav-link" data-target="contact">Kontakt</a></li>
         </ul>
       </nav>
@@ -52,7 +54,7 @@
           <div class="hero-buttons">
             <a href="#experience" class="btn btn-purple" data-target="experience">Beruf und Skills</a>
             <a href="#education" class="btn btn-orange" data-target="education">Ausbildung und Module</a>
-            <a href="#github" class="btn btn-yellow" data-target="github">My GitHub</a>
+            <a href="#projects" class="btn btn-yellow" data-target="projects">Projekte</a>
             <a href="#contact" class="btn btn-card" data-target="contact">Kontakt</a>
           </div>
         </div>
@@ -229,23 +231,44 @@
       </div>
     </section>
 
-    <!-- 4. UNTERANSICHT: GITHUB-PROJEKTE -->
-    <section id="github" class="section view-section hidden">
+    <!-- 4. UNTERANSICHT: PROJEKTE (GITHUB API + PRIVATE PROJEKTE) -->
+    <section id="projects" class="section view-section hidden">
       <div class="container">
         <button type="button" class="filter-btn back-btn" data-target="about">Zurück zur Übersicht</button>
 
-        <h2>Meine GitHub-Repositories (Live API)</h2>
+        <h2>Projekte</h2>
         <p>
-          Öffentliche Code-Repositories und Studienprojekte direkt abgerufen über die
-          <strong>GitHub REST API</strong> (inkl. Zwischenspeicherung im Browser via <code>localStorage</code>):
+          Kombination aus meinen öffentlichen <strong>GitHub-Repositories (Live API)</strong>
+          und ausgewählten privaten Projekten aus einer lokalen JSON-Datenquelle:
         </p>
 
-        <div id="github-profile-bar" class="github-bar">
-          <p class="loading-text">Verbinde mit GitHub API...</p>
+        <!-- data-source muss exakt den Filter-Werten in js/api.js entsprechen -->
+        <div id="project-filters" class="chart-filters">
+          <button type="button" class="filter-btn is-active" data-source="all">Alle</button>
+          <button type="button" class="filter-btn" data-source="github">GitHub (Live API)</button>
+          <button type="button" class="filter-btn" data-source="private">Private Projekte</button>
         </div>
 
-        <div id="github-grid" class="projects-grid">
-          <p class="loading-text">Lade öffentliche Repositories von GitHub...</p>
+        <div id="github-projects-group" class="project-group">
+          <h3>Meine GitHub-Repositories (Live API)</h3>
+          <p>Direkt abgerufen über die GitHub REST API inkl. Caching im <code>localStorage</code>.</p>
+
+          <div id="github-profile-bar" class="github-bar">
+            <p class="loading-text">Verbinde mit GitHub API...</p>
+          </div>
+
+          <div id="github-grid" class="projects-grid">
+            <p class="loading-text">Lade öffentliche Repositories von GitHub...</p>
+          </div>
+        </div>
+
+        <div id="private-projects-group" class="project-group">
+          <h3>Private Projekte</h3>
+          <p>Weitere Praxis- und Homelab-Projekte ohne öffentliches GitHub-Repository.</p>
+
+          <div id="private-projects-grid" class="projects-grid">
+            <p class="loading-text">Lade private Projekte...</p>
+          </div>
         </div>
       </div>
     </section>
