@@ -142,25 +142,53 @@ contactForm.addEventListener('submit', function (event) {
 // ==========================================================================
 const bfhModules = [
   {
-    title: 'Web Engineering',
+    title: 'Web Engineering (EWEB)',
     semester: 'Modul',
     description: 'Aufbau moderner Webapplikationen mit HTML5, CSS3 (Flexbox, Grid), Vanilla JavaScript sowie Web-Architekturen und REST APIs.',
     project: 'Einzelarbeit: Entwicklung dieser responsiven Portfolio-Webseite mit GitHub REST API, localStorage-Caching und D3.js Visualisierung.',
     badges: ['HTML5', 'CSS3', 'JavaScript', 'REST API', 'D3.js']
   },
   {
-    title: 'Platzhalter Modul 2',
+    title: 'Angewandte Künstliche Intelligenz (EAAI)',
     semester: 'Modul',
-    description: 'Beschreibung',
-    project: 'Beschreibung',
-    badges: ['Tag 1', 'Tag 2']
+    description: 'Praxisnahe Einführung in Anwendungsfelder künstlicher Intelligenz (z. B. Large Language Models, autonomes Fahren), Grundkonzepte des Deep Learning sowie geschäftliche Überlegungen bei der Entwicklung von KI-Lösungen.',
+    project: 'Gruppenarbeit: Konzeption und Entwicklung eines KI-Prototyps (MVP) inkl. Business-Bewertung und Abschluss-Pitch.',
+    badges: ['Künstliche Intelligenz', 'Deep Learning', 'LLMs', 'AI Business Case']
   },
   {
-    title: 'Platzhalter Modul 3',
+    title: 'Open-Source-Software-Management (EOSS)',
     semester: 'Modul',
-    description: 'Beschreibung',
-    project: 'Beschreibung',
-    badges: ['Tag 1', 'Tag 2']
+    description: 'Grundlagen für erfolgreiche Open-Source-Praktiken in Organisationen – von der Nutzung über Beiträge zu bestehenden Projekten bis zum Aufbau eigener Communities, eingebettet in Strategie und Governance.',
+    project: 'Aktive Open-Source-Beiträge (Pull Requests) in bestehenden GitHub-Repositories sowie Analyse von Governance- und Community-Prozessen.',
+    badges: ['Open Source', 'GitHub', 'Governance', 'Community']
+  },
+  {
+    title: 'Moderne Programmierung in R (EMPR)',
+    semester: 'Modul',
+    description: 'Praxisnahe Einführung in Data-Science-Techniken mit R, RStudio und dem Tidyverse. Fokus auf die strukturierte Aufbereitung und Analyse von Rohdaten zur Gewinnung datenbasierter Erkenntnisse.',
+    project: 'Praktische Datenaufbereitung, Analyse und Auswertung von Datensätzen mit RStudio und den Paketen des Tidyverse.',
+    badges: ['R', 'RStudio', 'Tidyverse', 'Data Science']
+  },
+  {
+    title: 'Enterprise & IT Service Management (ESMA)',
+    semester: 'Modul',
+    description: 'Strukturen, Methoden und Techniken zur wertschöpfenden Unterstützung von Geschäftszielen durch IT- und Unternehmensprozesse – vertieft auf Basis des ITIL-4-Frameworks im Kontext der digitalen Transformation.',
+    project: 'Anwendung zentraler ITIL-4-Konzepte anhand von Praxisbeispielen und Einblicken externer Service-Management-Fachpersonen.',
+    badges: ['ITIL 4', 'ITSM', 'ESM', 'Service Management']
+  },
+  {
+    title: 'Volkswirtschaftslehre (WVWL)',
+    semester: 'Pflichtmodul',
+    description: 'Zentrale mikro- und makroökonomische Modelle zu Märkten, Marktversagen und Konsumverhalten sowie Wirtschaftswachstum, Inflation, Arbeitslosigkeit und den Instrumenten der Fiskal- und Geldpolitik.',
+    project: 'Analytische Einordnung aktueller wirtschafts-, gesellschafts- und geldpolitischer Fragestellungen anhand ökonomischer Modelle.',
+    badges: ['Mikroökonomie', 'Makroökonomie', 'Fiskalpolitik', 'Geldpolitik']
+  },
+  {
+    title: 'Nachhaltige Unternehmensführung (WSBU)',
+    semester: 'Pflichtmodul',
+    description: 'Einführung in die Nachhaltigkeitsperspektive mit Fokus auf Corporate Sustainability, Unternehmenswerte, nachhaltiges Management sowie Nachhaltigkeit im digitalen Umfeld.',
+    project: 'Praxisnahe Anwendung der theoretischen Nachhaltigkeitskonzepte auf konkrete Unternehmens- und Digitalisierungsszenarien im Semesterverlauf.',
+    badges: ['Nachhaltigkeit', 'Corporate Sustainability', 'Digitalisierung', 'Management']
   }
 ];
 
@@ -168,47 +196,61 @@ const hftmModules = [
   {
     title: 'IDP as a Service',
     semester: 'HF-Diplomarbeit',
-    description: 'Beschreibung',
-    project: 'Beschreibung',
-    badges: ['Diplomarbeit', 'IDP', 'weitere...']
+    description: 'Konzeption und Bewertung einer Internal Developer Platform (IDP) nach dem Ansatz «Platform as a Product» unter Einbezug von Requirements Engineering, Qualitätskriterien (ISO/IEC 25010) und FinOps-Aspekten.',
+    project: 'Abschlussarbeit (300h Praxisanteil): Entwurf eines praxisnahen Plattform- und Betriebskonzepts an der Schnittstelle zwischen Cloud-Architektur und Wirtschaftlichkeit.',
+    badges: ['Diplomarbeit', 'IDP', 'Platform Engineering', 'Requirements Engineering', 'FinOps']
   },
   {
-    title: 'Platzhalter Modul 2',
-    semester: 'HF-Modul',
-    description: 'Beschreibung',
-    project: 'Beschreibung',
-    badges: ['Tag 1', 'Tag 2']
+    title: 'Web- & Anwendungsentwicklung',
+    semester: 'HF-Schwerpunkt',
+    description: 'Grundlagen in JavaScript und TypeScript, komponentenbasierte Entwicklung mit Angular sowie strukturierte Qualitätssicherung mittels Test Driven Development (TDD).',
+    project: 'Praxisanwendung «Anwendung entwickeln»: Konzeption, Umsetzung und Testen einer lauffähigen Webapplikation.',
+    badges: ['JavaScript', 'TypeScript', 'Angular', 'TDD']
   },
   {
-    title: 'Platzhalter Modul 3',
-    semester: 'HF-Modul',
-    description: 'Beschreibung',
-    project: 'Beschreibung',
-    badges: ['Tag 1', 'Tag 2']
+    title: 'Requirements Engineering & Prozessmanagement',
+    semester: 'HF-Schwerpunkt',
+    description: 'Systematische Anforderungserhebung (RE), Analyse und Modellierung von Geschäftsprozessen (BPM) sowie Gestaltung von IT-Service-Prozessen auf Basis von ITIL.',
+    project: 'Praxisanwendungen in Requirements Engineering (PA3) sowie Analyse und Tool-Optimierung betrieblicher Prozesse.',
+    badges: ['Requirements Engineering', 'BPM', 'ITIL', 'Prozessoptimierung']
+  },
+  {
+    title: 'Projektmanagement, HERMES & Leadership',
+    semester: 'HF-Schwerpunkt',
+    description: 'Klassische und agile Projektführung, Anwendung der Schweizer Projektmanagement-Methode HERMES sowie Grundlagen in Leadership, Kommunikation und Verhandlungsführung.',
+    project: 'Studienbegleitende Projekt- und Kollaborationsarbeiten über alle drei Studienjahre sowie Vertiefung im HERMES-Framework.',
+    badges: ['HERMES', 'Projektmanagement', 'Agil', 'Leadership']
+  },
+  {
+    title: 'IT-Security, Risiko- & Informationsmanagement',
+    semester: 'HF-Schwerpunkt',
+    description: 'Grundlagen der IT- und Informationssicherheit, systematisches Risikomanagement, strategisches Informationsmanagement sowie rechtliche Rahmenbedingungen im IT-Vertragsrecht.',
+    project: 'Analyse und Bewertung technischer sowie organisatorischer Risiken und Sicherheitsmassnahmen im Unternehmenskontext.',
+    badges: ['IT-Security', 'Risikomanagement', 'Informationsmanagement', 'Vertragsrecht']
+  },
+  {
+    title: 'Big Data Cockpits, ERP (SAP) & Business Modelle',
+    semester: 'HF-Schwerpunkt',
+    description: 'Einsatz betrieblicher ERP-Systeme (SAP), Aufbau datengetriebener Entscheidungsgrundlagen mit Big Data Cockpits sowie digitale Transformation (Trafo-Modell) und Geschäftsmodellentwicklung.',
+    project: 'Praxisarbeiten «Cockpit erstellen», «Betriebliche Systeme» sowie Konzeption und Bewertung von Geschäfts- und Transformationsmodellen.',
+    badges: ['SAP / ERP', 'Big Data Cockpits', 'Trafo-Modell', 'Business Modelle']
   }
 ];
 
 const efzModules = [
   {
-    title: 'Individuelle Praktische Arbeit – Systemtechnik',
+    title: 'IPA: VMware Tanzu Community Edition (PoC)',
     semester: 'Abschlussarbeit (IPA)',
-    description: 'Beschreibung',
-    project: 'Beschreibung',
-    badges: ['IPA Abschlussarbeit', 'Systemtechnik', 'Virtualisierung', 'Proof of Concept', 'weitere']
+    description: 'Evaluation und Aufbau eines Proof of Concept mit VMware Tanzu Community Edition zur Bereitstellung und Verwaltung von Kubernetes-Clustern auf bestehender Virtualisierungsinfrastruktur.',
+    project: 'Selbstständige Planung, technische Umsetzung, Dokumentation und Präsentation der Abschlussarbeit – mein praktischer Einstieg in Container-Orchestrierung und Cloud-Native-Plattformen.',
+    badges: ['IPA Abschlussarbeit', 'VMware Tanzu', 'Kubernetes', 'Virtualisierung', 'Proof of Concept']
   },
   {
-    title: 'Platzhalter Modul 2',
-    semester: 'Berufslehre',
-    description: 'Beschreibung',
-    project: 'Beschreibung',
-    badges: ['Tag 1', 'Tag 2']
-  },
-  {
-    title: 'Platzhalter Modul 3',
-    semester: 'Berufslehre',
-    description: 'Beschreibung',
-    project: 'Beschreibung',
-    badges: ['Tag 1', 'Tag 2']
+    title: 'Berufliche Grundbildung – Systemtechnik',
+    semester: 'Informatiker EFZ (4 Jahre)',
+    description: 'Praxisorientierte Grundausbildung mit Schwerpunkt auf Enterprise-Server-Infrastrukturen, Virtualisierung (VMware vSphere), Netzwerktechnik, Systemadministration sowie Automatisierung mit Scripting.',
+    project: 'Vierjährige Praxisausbildung im Enterprise-Umfeld inkl. überbetrieblicher Kurse (üK), Berufsfachschule und schrittweiser Übernahme von Betriebs- und Automatisierungsaufgaben.',
+    badges: ['Systemtechnik', 'Virtualisierung', 'Netzwerk', 'Scripting', 'IT-Betrieb']
   }
 ];
 
@@ -225,35 +267,54 @@ function setupStagePagination(gridId, paginationId, modulesArray) {
     const endIndex = startIndex + itemsPerPage;
     const currentItems = modulesArray.slice(startIndex, endIndex);
 
-    gridElement.innerHTML = '';
+    gridElement.textContent = '';
 
     currentItems.forEach(function (item) {
       const card = document.createElement('article');
       card.className = 'project-card';
 
-      let badgesHtml = '';
+      const contentDiv = document.createElement('div');
+
+      const title = document.createElement('h4');
+      title.textContent = item.title;
+
+      const semester = document.createElement('p');
+      semester.className = 'station-sub';
+      semester.textContent = item.semester;
+
+      const description = document.createElement('p');
+      description.textContent = item.description;
+
+      const projectBox = document.createElement('div');
+      projectBox.className = 'module-project';
+
+      const projectLabel = document.createElement('strong');
+      projectLabel.textContent = 'Projekt / Erfahrung:';
+
+      projectBox.appendChild(projectLabel);
+      projectBox.appendChild(document.createTextNode(item.project));
+
+      contentDiv.appendChild(title);
+      contentDiv.appendChild(semester);
+      contentDiv.appendChild(description);
+      contentDiv.appendChild(projectBox);
+
+      const metaDiv = document.createElement('div');
+      metaDiv.className = 'project-meta';
+
       item.badges.forEach(function (badgeText) {
-        badgesHtml += '<span class="badge">' + badgeText + '</span>';
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = badgeText;
+        metaDiv.appendChild(badge);
       });
 
-      card.innerHTML =
-        '<div>' +
-          '<h4>' + item.title + '</h4>' +
-          '<p class="station-sub">' + item.semester + '</p>' +
-          '<p>' + item.description + '</p>' +
-          '<div class="module-project">' +
-            '<strong>Projekt / Erfahrung:</strong>' +
-            item.project +
-          '</div>' +
-        '</div>' +
-        '<div class="project-meta">' +
-          badgesHtml +
-        '</div>';
-
+      card.appendChild(contentDiv);
+      card.appendChild(metaDiv);
       gridElement.appendChild(card);
     });
 
-    paginationElement.innerHTML = '';
+    paginationElement.textContent = '';
 
     if (totalPages > 1) {
       const prevBtn = document.createElement('button');
