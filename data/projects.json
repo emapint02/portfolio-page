@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Privates Projekt 1 (Platzhalter)",
+    "description": "Kurze Beschreibung deines privaten Projekts, das nicht auf GitHub liegt.",
+    "tags": ["Homelab", "Docker"],
+    "status": "Aktiv"
+  },
+  {
+    "title": "Privates Projekt 2 (Platzhalter)",
+    "description": "Weiteres privates oder betriebliches Projekt ohne öffentliches Repository.",
+    "tags": ["Cloud", "Automation"],
+    "status": "Abgeschlossen"
+  }
+]

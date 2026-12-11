@@ -544,6 +544,24 @@ html[data-theme="light"] .btn-yellow {
   box-shadow: var(--card-shadow);
 }
 
+.github-bar p {
+  margin-bottom: 0;
+}
+
+.project-group {
+  margin-top: 2rem;
+}
+
+/* Trennlinie nur anzeigen, wenn beide Gruppen gleichzeitig sichtbar sind */
+.project-group:not(.hidden) + .project-group {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.project-group h3 {
+  color: var(--accent-yellow);
+}
+
 .pagination {
   display: flex;
   justify-content: center;
