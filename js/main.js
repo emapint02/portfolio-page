@@ -1,4 +1,4 @@
-import { initGitHub } from './api.js';
+import { initProjects } from './api.js';
 import { initSkillFilters, renderSkillsChart } from './charts.js';
 
 // ==========================================================================
@@ -296,5 +296,5 @@ setupStagePagination('bfh-grid', 'bfh-pagination', bfhModules);
 setupStagePagination('hftm-grid', 'hftm-pagination', hftmModules);
 setupStagePagination('efz-grid', 'efz-pagination', efzModules);
 
-initGitHub();
+initProjects();
 initSkillFilters();

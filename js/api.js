@@ -9,6 +9,11 @@ const CACHE_TIME_MS = 60 * 60 * 1000; // 1 Stunde in Millisekunden (3'600'000 ms
 const profileBarElement = document.getElementById('github-profile-bar');
 const githubGridElement = document.getElementById('github-grid');
 
+const PRIVATE_PROJECTS_URL = './data/projects.json';
+
+const privateGridElement = document.getElementById('private-projects-grid');
+const githubGroupElement = document.getElementById('github-projects-group');
+const privateGroupElement = document.getElementById('private-projects-group');
 
 // ==========================================================================
 // 2. ZWISCHENSPEICHERUNG IM BROWSER (LOCALSTORAGE CACHING)
@@ -66,6 +71,14 @@ async function fetchGitHubData() {
     user: userData,
     repos: reposData
   };
+}
+
+async function fetchPrivateProjects() {
+  const response = await fetch(PRIVATE_PROJECTS_URL);
+  if (!response.ok) {
+    throw new Error(`Lokale Projekt-JSON Fehler: HTTP ${response.status}`);
+  }
+  return await response.json();
 }
 
 
@@ -133,36 +146,113 @@ function renderRepoCards(repos) {
   });
 }
 
+function renderPrivateCards(projects) {
+  privateGridElement.textContent = '';
+
+  projects.forEach(function (project) {
+    const card = document.createElement('article');
+    card.className = 'project-card';
+
+    const contentDiv = document.createElement('div');
+
+    const title = document.createElement('h4');
+    title.textContent = project.title;
+
+    const status = document.createElement('p');
+    status.className = 'station-sub';
+    status.textContent = project.status;
+
+    const description = document.createElement('p');
+    description.textContent = project.description;
+
+    contentDiv.appendChild(title);
+    contentDiv.appendChild(status);
+    contentDiv.appendChild(description);
+
+    const metaDiv = document.createElement('div');
+    metaDiv.className = 'project-meta';
+
+    (project.tags || []).forEach(function (tagText) {
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = tagText;
+      metaDiv.appendChild(badge);
+    });
+
+    card.appendChild(contentDiv);
+    card.appendChild(metaDiv);
+    privateGridElement.appendChild(card);
+  });
+}
 
 // ==========================================================================
-// 5. HAUPTSTEUERUNG UND FEHLERBEHANDLUNG (EXPORT FÜR MAIN.JS)
+// 5. FILTER-STEUERUNG UND INITIALISIERUNG
 // ==========================================================================
+function initProjectFilters() {
+  const filterButtons = document.querySelectorAll('#project-filters .filter-btn');
 
-// Lädt die GitHub-Daten bevorzugt aus dem Cache oder ruft sie neu über die API ab
-export async function initGitHub() {
+  filterButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      filterButtons.forEach(function (btn) {
+        btn.classList.remove('is-active');
+      });
+      button.classList.add('is-active');
+
+      const source = button.getAttribute('data-source');
+      const showGitHub = source === 'all' || source === 'github';
+      const showPrivate = source === 'all' || source === 'private';
+
+      // classList.toggle(klasse, bedingung): true setzt .hidden, false entfernt es
+      githubGroupElement.classList.toggle('hidden', !showGitHub);
+      privateGroupElement.classList.toggle('hidden', !showPrivate);
+    });
+  });
+}
+
+async function loadGitHubProjects() {
   const cached = getCachedData();
 
   if (cached !== null) {
-    // Daten sind im localStorage-Cache vorhanden und noch gültig
     renderProfileBar(cached.user);
     renderRepoCards(cached.repos);
-  } else {
-    // Kein gültiger Cache vorhanden -> Live von der GitHub REST API abrufen
-    try {
-      const data = await fetchGitHubData();
-      saveCachedData(data.user, data.repos);
-      renderProfileBar(data.user);
-      renderRepoCards(data.repos);
-    } catch (error) {
-      console.error('Fehler beim Abrufen der Daten:', error);
-      profileBarElement.textContent = '';
-
-      const errorText = document.createElement('p');
-      errorText.className = 'error-message';
-      errorText.textContent = 'GitHub-Daten konnten nicht geladen werden.';
-      profileBarElement.appendChild(errorText);
-
-      githubGridElement.textContent = '';
-    }
+    return;
   }
+
+  try {
+    const data = await fetchGitHubData();
+    saveCachedData(data.user, data.repos);
+    renderProfileBar(data.user);
+    renderRepoCards(data.repos);
+  } catch (error) {
+    console.error('Fehler beim Abrufen der GitHub-Daten:', error);
+    profileBarElement.textContent = '';
+
+    const errorText = document.createElement('p');
+    errorText.className = 'error-message';
+    errorText.textContent = 'GitHub-Daten konnten nicht geladen werden.';
+    profileBarElement.appendChild(errorText);
+
+    githubGridElement.textContent = '';
+  }
+}
+
+async function loadPrivateProjects() {
+  try {
+    const projects = await fetchPrivateProjects();
+    renderPrivateCards(projects);
+  } catch (error) {
+    console.error('Fehler beim Laden der privaten Projekte:', error);
+    privateGridElement.textContent = '';
+
+    const errorText = document.createElement('p');
+    errorText.className = 'error-message';
+    errorText.textContent = 'Private Projekte konnten nicht geladen werden.';
+    privateGridElement.appendChild(errorText);
+  }
+}
+
+export function initProjects() {
+  initProjectFilters();
+  loadGitHubProjects();
+  loadPrivateProjects();
 }
