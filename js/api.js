@@ -45,18 +45,21 @@ function getCachedData() {
 // ==========================================================================
 // 3. DATENABRUFE ÜBER DIE GITHUB REST API
 // ==========================================================================
-
-// Ruft das Benutzerprofil und die öffentlichen Repositories asynchron von GitHub ab
 async function fetchGitHubData() {
-  const userUrl = 'https://api.github.com/users/' + GITHUB_USERNAME;
-  const reposUrl = 'https://api.github.com/users/' + GITHUB_USERNAME + '/repos?sort=updated';
+  const userUrl = `https://api.github.com/users/${GITHUB_USERNAME}`;
+  const reposUrl = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated`;
 
-  // 1. Profildaten abrufen und in JSON umwandeln
   const userResponse = await fetch(userUrl);
+  // fetch() wirft bei HTTP 403/404 keinen Fehler, daher Status explizit prüfen
+  if (!userResponse.ok) {
+    throw new Error(`GitHub User API Fehler: HTTP ${userResponse.status}`);
+  }
   const userData = await userResponse.json();
 
-  // 2. Repository-Liste abrufen und in JSON umwandeln
   const reposResponse = await fetch(reposUrl);
+  if (!reposResponse.ok) {
+    throw new Error(`GitHub Repos API Fehler: HTTP ${reposResponse.status}`);
+  }
   const reposData = await reposResponse.json();
 
   return {
@@ -69,40 +72,63 @@ async function fetchGitHubData() {
 // ==========================================================================
 // 4. DARSTELLUNG DER PROFIL-LEISTE UND REPOSITORY-KARTEN (DOM)
 // ==========================================================================
-
-// Befüllt die obere Statistik-Leiste mit den wichtigsten GitHub-Profildaten
 function renderProfileBar(user) {
-  profileBarElement.innerHTML =
-    '<p><strong>GitHub-Profil:</strong> ' + user.login +
-    ' | <strong>Öffentliche Repos:</strong> ' + user.public_repos +
-    ' | <strong>Follower:</strong> ' + user.followers + '</p>' +
-    '<a href="' + user.html_url + '" target="_blank" rel="noopener" class="filter-btn">Profil auf GitHub öffnen</a>';
+  profileBarElement.textContent = '';
+
+  const infoText = document.createElement('p');
+  infoText.textContent =
+    `GitHub-Profil: ${user.login} | Öffentliche Repos: ${user.public_repos} | Follower: ${user.followers}`;
+
+  const profileLink = document.createElement('a');
+  profileLink.href = user.html_url;
+  profileLink.target = '_blank';
+  profileLink.rel = 'noopener noreferrer';
+  profileLink.className = 'filter-btn';
+  profileLink.textContent = 'Profil auf GitHub öffnen';
+
+  profileBarElement.appendChild(infoText);
+  profileBarElement.appendChild(profileLink);
 }
 
-// Erstellt für jedes öffentliche Repository eine eigene Projekt-Karte im Grid
 function renderRepoCards(repos) {
-  githubGridElement.innerHTML = '';
+  githubGridElement.textContent = '';
 
   repos.forEach(function (repo) {
     const card = document.createElement('article');
     card.className = 'project-card';
 
-    // Fallback-Text setzen, falls auf GitHub keine Beschreibung hinterlegt ist
-    let descriptionText = 'Keine Beschreibung vorhanden.';
-    if (repo.description !== null) {
-      descriptionText = repo.description;
-    }
+    const contentDiv = document.createElement('div');
 
-    card.innerHTML =
-      '<div>' +
-        '<h3>' + repo.name + '</h3>' +
-        '<p>' + descriptionText + '</p>' +
-      '</div>' +
-      '<div class="project-meta">' +
-        '<span class="badge">Sterne: ' + repo.stargazers_count + '</span>' +
-        '<a href="' + repo.html_url + '" target="_blank" rel="noopener" class="badge">Zum Repository</a>' +
-      '</div>';
+    // h4 statt h3, da die übergeordnete Projektgruppe bereits ein h3 nutzt
+    const title = document.createElement('h4');
+    title.textContent = repo.name;
 
+    const description = document.createElement('p');
+    // GitHub liefert null, wenn im Repo keine Beschreibung gesetzt ist
+    description.textContent = repo.description || 'Keine Beschreibung vorhanden.';
+
+    contentDiv.appendChild(title);
+    contentDiv.appendChild(description);
+
+    const metaDiv = document.createElement('div');
+    metaDiv.className = 'project-meta';
+
+    const starsBadge = document.createElement('span');
+    starsBadge.className = 'badge';
+    starsBadge.textContent = `Sterne: ${repo.stargazers_count}`;
+
+    const repoLink = document.createElement('a');
+    repoLink.href = repo.html_url;
+    repoLink.target = '_blank';
+    repoLink.rel = 'noopener noreferrer';
+    repoLink.className = 'badge';
+    repoLink.textContent = 'Zum Repository';
+
+    metaDiv.appendChild(starsBadge);
+    metaDiv.appendChild(repoLink);
+
+    card.appendChild(contentDiv);
+    card.appendChild(metaDiv);
     githubGridElement.appendChild(card);
   });
 }
@@ -128,9 +154,15 @@ export async function initGitHub() {
       renderProfileBar(data.user);
       renderRepoCards(data.repos);
     } catch (error) {
-      console.log('Fehler beim Abrufen der Daten:', error);
-      profileBarElement.innerHTML = '<p class="error-message">GitHub-Daten konnten nicht geladen werden.</p>';
-      githubGridElement.innerHTML = '';
+      console.error('Fehler beim Abrufen der Daten:', error);
+      profileBarElement.textContent = '';
+
+      const errorText = document.createElement('p');
+      errorText.className = 'error-message';
+      errorText.textContent = 'GitHub-Daten konnten nicht geladen werden.';
+      profileBarElement.appendChild(errorText);
+
+      githubGridElement.textContent = '';
     }
   }
 }
