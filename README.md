@@ -18,7 +18,7 @@ Die Seite dient als digitale Visitenkarte, stellt meinen Hintergrund als **Cloud
 ## Umgesetzte Features & Architektur
 
 * **Statisches Hosting:** Reines HTML5, CSS3 und modulares Vanilla JavaScript (ES6 Modules) ohne Build-Overhead
-* **Design & UX:** Dracula Dark Mode & Light Mode über CSS Custom Properties (gespeichert im `localStorage`), Subpage-Navigation und responsives Layout (Flexbox & CSS Grid)
+* **Design & UX:** Clean Slate Dark Mode & Light Mode über CSS Custom Properties (gespeichert im `localStorage`), Subpage-Navigation und responsives Layout (Flexbox & CSS Grid)
 * **Komplexe Datenintegration:** Kombination aus **GitHub REST API** (inkl. `localStorage`-Caching mit 1h-TTL und `response.ok`-Fehlerbehandlung) und lokaler JSON-Datenquelle (`data/projects.json`) mit Quellen-Filter
 * **D3.js Visualisierung:** Interaktives Skill-Balkendiagramm mit Kategorie-Filtern, Hover-Tooltip und Balken-Animation
 * **Pagination & Formular:** Unabhängige Pagination pro Bildungsstufe (BFH, HFTM, EFZ) sowie Kontaktformular mit benutzerdefinierter Validierung (`setCustomValidity`)
@@ -71,4 +71,4 @@ http-serve
 | **3. JavaScript & Formular** | Subpage-Navigation, Pagination, Menü-Toggle und Validierung | 🟢 Abgeschlossen |
 | **4. APIs, Caching & Security** | GitHub REST API (`localStorage`-TTL), `projects.json`, Filter & XSS-Schutz | 🟢 Abgeschlossen |
 | **5. D3.js & Inhalte** | Interaktives Skill-Diagramm sowie Befüllung aller Projekte & Module | 🟢 Abgeschlossen |
-| **6. Design-Feinschliff & QA** | Tablet-Breakpoint, visuelles Finetuning und finale Abnahme | 🟡 In Bearbeitung |
+| **6. Design-Feinschliff & QA** | Tablet-Breakpoint, visuelles Finetuning und finale Abnahme | 🟢 Abgeschlossen |

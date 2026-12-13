@@ -6,7 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
     content="Portfolio von Emanuele Pintarelli – Cloud Engineer und Student B.Sc. Digital Business und AI an der BFH.">
-  <title>Emanuele Pintarelli | Portfolio</title>
+  <title>Emanuele Pintarelli | Cloud Engineer & B.Sc. AI Portfolio</title>
+
+  <link rel="canonical" href="https://emapint02.github.io/portfolio-page/">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://api.github.com" crossorigin>
+  <link rel="dns-prefetch" href="https://api.github.com">
 
   <link rel="stylesheet" href="./css/style.css">
 </head>
@@ -16,7 +23,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#about" class="logo" data-target="about">&lt;EP/&gt;</a>
+      <a href="#about" class="logo" data-target="about"><EP/></a>
 
       <nav class="site-nav" id="main-nav">
         <ul class="nav-list">
@@ -42,7 +49,7 @@
     <section id="about" class="section view-section">
       <div class="container hero-grid">
         <div class="hero-text">
-          <p class="subtitle">Cloud Engineer / Operator und B.Sc. Digital Business und AI (BFH)</p>
+          <p class="subtitle">Cloud Engineer / Operator und B.Sc. Digital Business und AI</p>
           <h1>Hi, ich bin <span class="accent">Emanuele Pintarelli</span>.</h1>
           <p>
             Ich entwerfe skalierbare Cloud-Infrastrukturen, automatisiere Prozesse und verbinde
@@ -50,16 +57,16 @@
           </p>
 
           <div class="hero-buttons">
-            <a href="#experience" class="btn btn-purple" data-target="experience">Beruf und Skills</a>
-            <a href="#education" class="btn btn-orange" data-target="education">Ausbildung und Module</a>
-            <a href="#projects" class="btn btn-yellow" data-target="projects">Projekte</a>
-            <a href="#contact" class="btn btn-card" data-target="contact">Kontakt</a>
+            <a href="#experience" class="btn btn-secondary" data-target="experience">Beruf und Skills</a>
+            <a href="#education" class="btn btn-secondary" data-target="education">Ausbildung und Module</a>
+            <a href="#projects" class="btn btn-secondary" data-target="projects">Projekte</a>
+            <a href="#contact" class="btn btn-secondary" data-target="contact">Kontakt</a>
           </div>
         </div>
 
         <aside class="profile-card">
           <div class="profile-header">
-            <img src="./assets/images/profilbild.jpg" alt="Porträt von Emanuele Pintarelli" class="profile-img">
+            <img src="./assets/images/profilbild.jpg" alt="Porträt von Emanuele Pintarelli" class="profile-img" width="120" height="120">
             <h2>Kurzprofil</h2>
           </div>
 
@@ -92,8 +99,6 @@
     <!-- 2. UNTERANSICHT: BERUFSERFAHRUNG UND TECH-SKILLS -->
     <section id="experience" class="section view-section hidden">
       <div class="container">
-        <button type="button" class="filter-btn back-btn" data-target="about">Zurück zur Übersicht</button>
-
         <h2>Berufserfahrung und Tech-Skills</h2>
         <p>Meine bisherigen beruflichen Stationen in der IT und meine technischen Schwerpunkte aus der Praxis:</p>
 
@@ -126,7 +131,7 @@
               <ul class="station-list">
                 <li>Container-Deployments und Automatisierung mit Docker und Ansible auf Oracle Linux 9 / RHEL 9</li>
                 <li>Betrieb containerisierter ERP-Systeme mit Oracle-Produkten sowie Kubernetes (Rancher & RKE2)</li>
-                <li>Aufbau von CI/CD-Pipelines mit Gitea Actions und Monitoring mit Grafana & Prometheus</li>
+                <li>Aufbau von CI/CD-Pipelines (Git Actions) und Monitoring mit Grafana & Prometheus</li>
               </ul>
             </div>
             <div class="project-meta">
@@ -163,8 +168,8 @@
           <div class="experience-grid">
             <article class="project-card">
               <div>
-                <h4>Cloud</h4>
-                <p class="station-sub">Microsoft Azure Fundamentals: 09/2026</p>
+                <h4>Microsoft Certified</h4>
+                <p class="station-sub">Azure Fundamentals: 09/2026</p>
               </div>
               <div class="project-meta">
                 <span class="badge">Cloud & Azure</span>
@@ -221,8 +226,6 @@
     <!-- 3. UNTERANSICHT: AUSBILDUNGEN, MODULE UND ARBEITEN -->
     <section id="education" class="section view-section hidden">
       <div class="container">
-        <button type="button" class="filter-btn back-btn" data-target="about">Zurück zur Übersicht</button>
-
         <h2>Ausbildungen, Module und Arbeiten</h2>
         <p>
           Mein Bildungsweg aufgeteilt nach Stufen. Pro Karte sind die jeweiligen Module, Lerninhalte
@@ -245,7 +248,7 @@
         <div class="education-stage">
           <div class="stage-header">
             <h3>Dipl. Wirtschaftsinformatiker HF – HFTM</h3>
-            <p class="station-sub">Höhere Fachschule 2023 - 2026 (Abgeschlossen)</p>
+            <p class="station-sub">Höhere Fachschule 2023 – 2026 (Abgeschlossen)</p>
             <p>Praxisorientiertes Diplomstudium an der Schnittstelle zwischen IT-Architektur, Prozessmanagement und
               Betriebswirtschaft.</p>
           </div>
@@ -257,7 +260,7 @@
         <div class="education-stage">
           <div class="stage-header">
             <h3>Informatiker EFZ (Systemtechnik) – Berufslehre</h3>
-            <p class="station-sub">Berufliche Grundbildung 2018 - 2022 (Abgeschlossen)</p>
+            <p class="station-sub">Berufliche Grundbildung 2018 – 2022 (Abgeschlossen)</p>
             <p>Vierjährige Grundausbildung mit Schwerpunkt auf Enterprise-Server-Infrastrukturen, Virtualisierung,
               Netzwerk und Scripting.</p>
           </div>
@@ -271,8 +274,6 @@
     <!-- 4. UNTERANSICHT: PROJEKTE (GITHUB API + PRIVATE PROJEKTE) -->
     <section id="projects" class="section view-section hidden">
       <div class="container">
-        <button type="button" class="filter-btn back-btn" data-target="about">Zurück zur Übersicht</button>
-
         <h2>Projekte</h2>
         <p>
           Kombination aus meinen öffentlichen <strong>GitHub-Repositories (Live API)</strong>
@@ -313,8 +314,6 @@
     <!-- 5. UNTERANSICHT: KONTAKTFORMULAR -->
     <section id="contact" class="section view-section hidden">
       <div class="container">
-        <button type="button" class="filter-btn back-btn" data-target="about">Zurück zur Übersicht</button>
-
         <h2>Kontakt</h2>
         <p>Hast du Fragen zu meinem Werdegang, meinen Arbeiten oder möchtest dich vernetzen? Schreib mir eine Nachricht.
         </p>
@@ -352,7 +351,7 @@
             <span id="message-error" class="error-message"></span>
           </div>
 
-          <button type="submit" class="btn btn-purple">Nachricht senden</button>
+          <button type="submit" class="btn btn-primary">Nachricht senden</button>
           <p id="form-status" class="form-status"></p>
         </form>
       </div>
@@ -364,9 +363,9 @@
     <div class="container footer-inner">
       <p>© 2026 Emanuele Pintarelli</p>
       <ul class="footer-links">
-        <li><a href="https://github.com/emapint02" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/emapint02" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/emanuele-pintarelli-5b80ab237" target="_blank"
-            rel="noopener">LinkedIn</a></li>
+            rel="noopener noreferrer">LinkedIn</a></li>
       </ul>
     </div>
   </footer>
