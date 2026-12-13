@@ -11,33 +11,38 @@ const skillsData = [
   },
   {
     name: 'Docker Container',
-    level: 60,
+    level: 65,
     category: 'Cloud & Container'
   },
   {
     name: 'Linux',
-    level: 50,
+    level: 60,
     category: 'Linux & Monitoring'
   },
   {
+    name: 'CI/CD & GitOps',
+    level: 55,
+    category: 'IaC & Automation'
+  },
+  {
     name: 'Grafana & Prometheus',
-    level: 50,
+    level: 55,
     category: 'Linux & Monitoring'
   },
   {
     name: 'Kubernetes',
-    level: 30,
+    level: 45,
+    category: 'Cloud & Container'
+  },
+  {
+    name: 'Microsoft Azure',
+    level: 40,
     category: 'Cloud & Container'
   },
   {
     name: 'Terraform',
-    level: 20,
+    level: 35,
     category: 'IaC & Automation'
-  },
-  {
-    name: 'Microsoft Azure',
-    level: 20,
-    category: 'Cloud & Container'
   }
 ];
 
