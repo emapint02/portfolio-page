@@ -78,11 +78,11 @@ h4 {
 }
 
 h1 {
-  font-size: 2.5rem;
+  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
 }
 
 h2 {
-  font-size: 1.85rem;
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
   color: var(--accent-purple);
 }
 
@@ -119,6 +119,19 @@ img {
 
 .skip-link:focus {
   top: 1rem;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-purple);
+  outline-offset: 2px;
 }
 
 /* ==========================================================================
@@ -684,11 +697,26 @@ html[data-theme="light"] .btn-yellow {
 }
 
 /* ==========================================================================
-   9. RESPONSIVE DESIGN (MEDIA QUERIES FÜR TABLET UND MOBILE < 768px)
+   9. RESPONSIVE DESIGN (TABLET <= 1024px UND MOBILE <= 768px)
    ========================================================================== */
+@media (max-width: 1024px) {
+  .nav-list {
+    gap: 1rem;
+    font-size: 0.92rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 768px) {
-  h1 {
-    font-size: 2rem;
+  .section {
+    padding: 2.25rem 0;
   }
 
   .hero-grid,
@@ -696,6 +724,15 @@ html[data-theme="light"] .btn-yellow {
   .experience-grid,
   .projects-grid {
     grid-template-columns: 1fr;
+  }
+
+  .chart-box {
+    padding: 1rem;
+  }
+
+  .chart-tooltip {
+    white-space: normal;
+    max-width: 220px;
   }
 
   .menu-toggle {
@@ -718,6 +755,7 @@ html[data-theme="light"] .btn-yellow {
   .nav-list {
     flex-direction: column;
     gap: 0.75rem;
+    font-size: 1rem;
   }
 
   .header-inner {
