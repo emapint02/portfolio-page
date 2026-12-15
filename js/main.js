@@ -67,9 +67,25 @@ viewTriggers.forEach(function (trigger) {
   trigger.addEventListener('click', function (event) {
     event.preventDefault();
     const targetId = trigger.getAttribute('data-target');
+    // Hash in die URL schreiben: Deep-Links und Browser-Zurück funktionieren
+    if (location.hash !== '#' + targetId) {
+      history.pushState(null, '', '#' + targetId);
+    }
     showSection(targetId);
   });
 });
+
+// Ansicht passend zur URL anzeigen (z. B. .../#projects)
+function showSectionFromHash() {
+  const targetId = location.hash.slice(1) || 'about';
+  const target = document.getElementById(targetId);
+  // Nur echte Unterseiten umschalten (der Skip-Link #main-content bleibt unberührt)
+  if (target && target.classList.contains('view-section')) {
+    showSection(targetId);
+  }
+}
+
+window.addEventListener('popstate', showSectionFromHash);
 
 
 // ==========================================================================
@@ -359,3 +375,4 @@ setupStagePagination('efz-grid', 'efz-pagination', efzModules);
 
 initProjects();
 initSkillFilters();
+showSectionFromHash();
