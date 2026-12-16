@@ -55,7 +55,8 @@ let activeCategory = 'Alle';
 export function renderSkillsChart() {
   const container = d3.select('#skills-chart');
 
-  if (container.empty()) {
+  // Leer oder versteckt (Breite 0): nichts zeichnen
+  if (container.empty() || container.node().clientWidth === 0) {
     return;
   }
 
@@ -73,8 +74,13 @@ export function renderSkillsChart() {
     .append('div')
     .attr('class', 'chart-tooltip');
 
-  const width = 700;
-  const margin = { top: 20, right: 50, bottom: 35, left: 165 };
+  // Echte Containerbreite statt fixer 700px: Schrift bleibt auf Mobile lesbar
+  const boxStyles = getComputedStyle(container.node());
+  const width = container.node().clientWidth
+    - parseFloat(boxStyles.paddingLeft)
+    - parseFloat(boxStyles.paddingRight);
+  const isNarrow = width < 500;
+  const margin = { top: 20, right: 24, bottom: 35, left: isNarrow ? 135 : 165 };
   // Dynamische Höhe, damit gefilterte Balken nicht übermässig gestreckt werden
   const height = filteredSkills.length * 42 + margin.top + margin.bottom;
 
@@ -119,7 +125,8 @@ export function renderSkillsChart() {
     .attr('width', 0)
     .attr('height', yScale.bandwidth())
     .attr('rx', 6)
-    .attr('fill', (d) => colorScale(d.category))
+    // style() statt attr(): var() in SVG-Attributen ist nicht in jedem Browser garantiert
+    .style('fill', (d) => colorScale(d.category))
     .on('mouseenter', (event, d) => {
       tooltip
         .style('opacity', 1)
@@ -128,8 +135,11 @@ export function renderSkillsChart() {
     .on('mousemove', (event) => {
       // Mauskoordinaten relativ zur .chart-box (scroll-sicher)
       const [x, y] = d3.pointer(event, container.node());
+      // Tooltip nicht über den rechten Rand der Box hinausschieben
+      tooltip.style('left', '0px');
+      const maxLeft = container.node().clientWidth - tooltip.node().offsetWidth - 8;
       tooltip
-        .style('left', `${x + 14}px`)
+        .style('left', `${Math.max(0, Math.min(x + 14, maxLeft))}px`)
         .style('top', `${y - 28}px`);
     })
     .on('mouseleave', () => {
@@ -146,7 +156,7 @@ export function renderSkillsChart() {
     .call(yAxis);
 
   const xAxis = d3.axisBottom(xScale)
-    .ticks(5)
+    .ticks(isNarrow ? 3 : 5)
     .tickFormat((d) => `${d}%`);
 
   chartGroup
@@ -163,6 +173,13 @@ export function renderSkillsChart() {
 
 // Einmalig beim Start aufrufen, damit sich keine Event-Listener stapeln
 export function initSkillFilters() {
+  // Bei Grössenänderung neu zeichnen (entprellt, max. alle 200 ms)
+  let resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(renderSkillsChart, 200);
+  });
+
   const filterButtons = document.querySelectorAll('#skills-filters .filter-btn');
 
   filterButtons.forEach(function (button) {
