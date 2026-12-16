@@ -1,5 +1,24 @@
 import { initProjects } from './api.js';
-import { initSkillFilters, renderSkillsChart } from './charts.js';
+
+// D3 erst laden, wenn die Skills-Ansicht geöffnet wird (Lazy Loading).
+// Fällt das CDN aus, funktioniert der Rest der Seite trotzdem.
+let chartsModulePromise = null;
+
+function loadCharts() {
+  if (chartsModulePromise === null) {
+    chartsModulePromise = import('./charts.js')
+      .then(function (chartsModule) {
+        chartsModule.initSkillFilters();
+        return chartsModule;
+      })
+      .catch(function (error) {
+        console.error('D3.js konnte nicht geladen werden:', error);
+        document.getElementById('skills-chart').textContent = 'Das Diagramm konnte nicht geladen werden.';
+        return null;
+      });
+  }
+  return chartsModulePromise;
+}
 
 // ==========================================================================
 // 1. DARK / LIGHT MODE UMSCHALTER
@@ -58,7 +77,11 @@ function showSection(targetId) {
 
   // Erst bei Sichtbarkeit rendern, sonst läuft die Balken-Animation unsichtbar im Hintergrund ab
   if (targetId === 'experience') {
-    renderSkillsChart();
+    loadCharts().then(function (chartsModule) {
+      if (chartsModule) {
+        chartsModule.renderSkillsChart();
+      }
+    });
   }
 }
 
@@ -374,5 +397,4 @@ setupStagePagination('hftm-grid', 'hftm-pagination', hftmModules);
 setupStagePagination('efz-grid', 'efz-pagination', efzModules);
 
 initProjects();
-initSkillFilters();
 showSectionFromHash();
