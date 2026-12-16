@@ -323,8 +323,8 @@ summary:focus-visible {
 }
 
 .profile-img {
-  width: 120px;
-  height: 120px;
+  width: 180px;
+  height: 180px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--accent);
@@ -625,9 +625,10 @@ summary:focus-visible {
   box-shadow: var(--card-shadow);
 }
 
+/* Kartentitel in der warmen Akzentfarbe, grosse fette Schrift braucht 3:1 Kontrast */
 .project-card h3,
 .project-card h4 {
-  color: var(--text-primary);
+  color: var(--accent-warm);
   font-size: 1.2rem;
   margin-bottom: 0.25rem;
 }
@@ -702,6 +703,14 @@ a.badge:hover {
 /* ==========================================================================
    7. KONTAKT
    ========================================================================== */
+/* Gleiche Aufteilung wie die Startseite: Text links, Karte rechts */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
 .contact-links {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -762,6 +771,7 @@ a.badge:hover {
 
   .hero-grid,
   .hero-buttons,
+  .contact-grid,
   .contact-links,
   .projects-grid {
     grid-template-columns: 1fr;

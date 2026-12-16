@@ -40,7 +40,7 @@ Die Seite dient als digitale Visitenkarte, stellt meinen Hintergrund als **Cloud
 
 **Bewusst ohne Kontaktformular:** Eine statische Seite kann ohne Drittanbieter keine Nachricht versenden. Ein Formular, das nur eine Erfolgsmeldung zeigt, wäre irreführend. Die Kontakt-Ansicht verlinkt deshalb direkt auf LinkedIn und GitHub.
 
-**Web Vitals:** Profilbild als WebP (ca. 7 KB statt 270 KB), feste `width`/`height` gegen Layout-Shifts (CLS), `preconnect` zu CDN und API, D3.js wird erst beim Öffnen der Skills-Ansicht geladen.
+**Web Vitals:** Profilbild als WebP (ca. 12 KB statt 270 KB), feste `width`/`height` gegen Layout-Shifts (CLS), `preconnect` zu CDN und API, D3.js wird erst beim Öffnen der Skills-Ansicht geladen.
 
 ---
 
