@@ -112,72 +112,7 @@ window.addEventListener('popstate', showSectionFromHash);
 
 
 // ==========================================================================
-// 3. KONTAKTFORMULAR VALIDIERUNG
-// ==========================================================================
-const contactForm = document.getElementById('contact-form');
-const nameInput = document.getElementById('name');
-const emailInput = document.getElementById('email');
-const subjectInput = document.getElementById('subject');
-const messageInput = document.getElementById('message');
-const formStatus = document.getElementById('form-status');
-
-function setFieldError(inputElement, errorSpanId, errorMessage) {
-  const errorSpan = document.getElementById(errorSpanId);
-  // Synchronisiert den Zustand mit der nativen HTML5-Validierungs-API
-  inputElement.setCustomValidity(errorMessage);
-
-  if (errorMessage !== '') {
-    inputElement.classList.add('input-error');
-    errorSpan.textContent = errorMessage;
-  } else {
-    inputElement.classList.remove('input-error');
-    errorSpan.textContent = '';
-  }
-}
-
-contactForm.addEventListener('submit', function (event) {
-  event.preventDefault();
-  formStatus.textContent = '';
-  let isFormValid = true;
-
-  if (nameInput.value.trim().length < 2) {
-    setFieldError(nameInput, 'name-error', 'Bitte gib deinen Namen ein (mindestens 2 Zeichen).');
-    isFormValid = false;
-  } else {
-    setFieldError(nameInput, 'name-error', '');
-  }
-
-  const emailValue = emailInput.value.trim();
-  if (emailValue === '' || !emailValue.includes('@') || !emailValue.includes('.')) {
-    setFieldError(emailInput, 'email-error', 'Bitte gib eine gültige E-Mail-Adresse ein.');
-    isFormValid = false;
-  } else {
-    setFieldError(emailInput, 'email-error', '');
-  }
-
-  if (subjectInput.value === '') {
-    setFieldError(subjectInput, 'subject-error', 'Bitte wähle einen Betreff aus der Liste.');
-    isFormValid = false;
-  } else {
-    setFieldError(subjectInput, 'subject-error', '');
-  }
-
-  if (messageInput.value.trim().length < 10) {
-    setFieldError(messageInput, 'message-error', 'Bitte schreibe eine Nachricht mit mindestens 10 Zeichen.');
-    isFormValid = false;
-  } else {
-    setFieldError(messageInput, 'message-error', '');
-  }
-
-  if (isFormValid) {
-    formStatus.textContent = 'Vielen Dank für deine Nachricht :)';
-    contactForm.reset();
-  }
-});
-
-
-// ==========================================================================
-// 4. AUSBILDUNGEN, MODULE UND ARBEITEN (PRO STUFE MIT EIGENER PAGINATION)
+// 3. AUSBILDUNGEN, MODULE UND ARBEITEN (PRO STUFE MIT EIGENER PAGINATION)
 // ==========================================================================
 const bfhModules = [
   {

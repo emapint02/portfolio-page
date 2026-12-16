@@ -311,49 +311,21 @@
       </div>
     </section>
 
-    <!-- 5. UNTERANSICHT: KONTAKTFORMULAR -->
+    <!-- 5. UNTERANSICHT: KONTAKT -->
     <section id="contact" class="section view-section hidden">
       <div class="container">
         <h2>Kontakt</h2>
-        <p>Hast du Fragen zu meinem Werdegang, meinen Arbeiten oder möchtest dich vernetzen? Schreib mir eine Nachricht.
+        <p>
+          Hast du Fragen zu meinem Werdegang oder zu meinen Arbeiten? Oder möchtest du dich vernetzen?
+          Am schnellsten erreichst du mich über LinkedIn.
         </p>
 
-        <!-- novalidate: Browser-Popups deaktivieren, Validierung läuft über main.js -->
-        <form id="contact-form" class="contact-form" novalidate>
-          <div class="form-group">
-            <label for="name">Name *</label>
-            <input type="text" id="name" name="name" autocomplete="name" required minlength="2" placeholder="Dein Name">
-            <span id="name-error" class="error-message"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="email">E-Mail *</label>
-            <input type="email" id="email" name="email" autocomplete="email" required placeholder="name@beispiel.ch">
-            <span id="email-error" class="error-message"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="subject">Betreff *</label>
-            <select id="subject" name="subject" required>
-              <option value="" disabled selected>Bitte wählen...</option>
-              <option value="cloud">Austausch zu Cloud und DevOps</option>
-              <option value="study">Studium (BFH / HFTM) und Arbeiten</option>
-              <option value="networking">Bewerbung / Networking</option>
-              <option value="other">Sonstiges</option>
-            </select>
-            <span id="subject-error" class="error-message"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="message">Nachricht *</label>
-            <textarea id="message" name="message" rows="5" required minlength="10"
-              placeholder="Deine Nachricht..."></textarea>
-            <span id="message-error" class="error-message"></span>
-          </div>
-
-          <button type="submit" class="btn btn-primary">Nachricht senden</button>
-          <p id="form-status" class="form-status"></p>
-        </form>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/emanuele-pintarelli-5b80ab237" class="btn btn-primary" target="_blank"
+            rel="noopener noreferrer">LinkedIn-Profil öffnen</a>
+          <a href="https://github.com/emapint02" class="btn btn-secondary" target="_blank"
+            rel="noopener noreferrer">GitHub-Profil öffnen</a>
+        </div>
       </div>
     </section>
 

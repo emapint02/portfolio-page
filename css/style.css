@@ -262,7 +262,7 @@ textarea:focus-visible {
   transform: translateY(-2px);
 }
 
-/* Primäre Aktion (z. B. Formular absenden) */
+/* Primäre Aktion (z. B. LinkedIn in der Kontakt-Ansicht) */
 .btn-primary {
   background-color: var(--accent);
   color: var(--accent-contrast);
@@ -484,6 +484,12 @@ textarea:focus-visible {
   font-style: italic;
 }
 
+/* Fehlermeldungen beim Laden von API- und JSON-Daten (api.js) */
+.error-message {
+  color: var(--accent-red);
+  font-size: 0.85rem;
+}
+
 /* ==========================================================================
    6. AUSBILDUNGS-STUFEN, MODUL-KARTEN UND PAGINATION
    ========================================================================== */
@@ -637,62 +643,14 @@ a.badge:hover {
 }
 
 /* ==========================================================================
-   7. KONTAKTFORMULAR UND VALIDIERUNG
+   7. KONTAKT
    ========================================================================== */
-.contact-form {
-  max-width: 650px;
+.contact-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  max-width: 480px;
   margin-top: 1.5rem;
-}
-
-.form-group {
-  margin-bottom: 1.25rem;
-}
-
-.form-group label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 0.4rem;
-  color: var(--text-primary);
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  padding: 0.75rem;
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
-  font-family: inherit;
-  font-size: 1rem;
-  transition: border-color 0.2s ease;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-color: var(--accent);
-}
-
-.form-group input.input-error,
-.form-group select.input-error,
-.form-group textarea.input-error {
-  border-color: var(--accent-red);
-}
-
-.error-message {
-  display: block;
-  color: var(--accent-red);
-  font-size: 0.85rem;
-  margin-top: 0.3rem;
-  min-height: 1.2rem;
-}
-
-.form-status {
-  margin-top: 1rem;
-  font-weight: 600;
-  color: var(--accent);
 }
 
 /* ==========================================================================
@@ -749,6 +707,7 @@ a.badge:hover {
 
   .hero-grid,
   .hero-buttons,
+  .contact-links,
   .experience-grid,
   .projects-grid {
     grid-template-columns: 1fr;
