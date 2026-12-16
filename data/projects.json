@@ -1,10 +1,10 @@
 [
   {
     "title": "IDP as a Service: Internal Developer Platform",
-    "description": "Konzept und Bewertung einer Internal Developer Platform nach dem Ansatz «Platform as a Product». Grundlage sind Requirements Engineering, Qualitätskriterien nach ISO/IEC 25010 und FinOps. Ergebnis ist ein praxisnahes Plattform- und Betriebskonzept zwischen Cloud-Architektur und Wirtschaftlichkeit.",
+    "description": "Betriebskonzept, mit dem das Cloud Engineering eine zentrale Entwicklungsplattform als Service für die Entwicklungsteams anbietet. Grundlage waren Interviews auf Basis von ISO/IEC 25010, eine Recherche zu Service-Modellen und das FinOps-Modell. Das Konzept umfasst Service-Katalog, Prozesse, Betriebsmodell, RASCI-Matrix und eine verursachergerechte Kostenverrechnung. Geschätzte Wirkung: eine neue Umgebung in unter einer Stunde statt in 3 bis 5 Arbeitstagen und rund 45 % weniger Supportaufwand.",
     "tags": [
       "Platform Engineering",
-      "IDP",
+      "Service Management",
       "Requirements Engineering",
       "FinOps"
     ],
