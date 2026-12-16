@@ -42,10 +42,10 @@
     </div>
   </header>
 
-  <!-- Unteransichten werden über data-target und .hidden in main.js umgeschaltet -->
+  <!-- main.js schaltet die Ansichten über data-target und die Klasse .hidden um -->
   <main id="main-content">
 
-    <!-- 1. STARTSEITE: ÜBER MICH -->
+    <!-- 1. ANSICHT: ÜBER MICH -->
     <section id="about" class="section view-section">
       <div class="container hero-grid">
         <div class="hero-text">
@@ -96,7 +96,7 @@
       </div>
     </section>
 
-    <!-- 2. UNTERANSICHT: BERUFSERFAHRUNG UND TECH-SKILLS -->
+    <!-- 2. ANSICHT: BERUFSERFAHRUNG UND SKILLS -->
     <section id="experience" class="section view-section hidden">
       <div class="container">
         <h2>Berufserfahrung und Tech-Skills</h2>
@@ -202,7 +202,7 @@
           <h3>Kompetenz-Übersicht (Interaktive D3.js Visualisierung)</h3>
           <p>Darstellung meiner wichtigsten Praxis-Technologien nach Erfahrungsfokus:</p>
 
-          <!-- data-category muss exakt den Kategorien in js/charts.js entsprechen -->
+          <!-- data-category muss genau den Kategorien in js/charts.js entsprechen -->
           <div id="skills-filters" class="chart-filters">
             <button type="button" class="filter-btn is-active" data-category="Alle">Alle</button>
             <button type="button" class="filter-btn" data-category="Cloud & Container">
@@ -223,7 +223,7 @@
       </div>
     </section>
 
-    <!-- 3. UNTERANSICHT: AUSBILDUNGEN, MODULE UND ARBEITEN -->
+    <!-- 3. ANSICHT: AUSBILDUNGEN -->
     <section id="education" class="section view-section hidden">
       <div class="container">
         <h2>Ausbildungen, Module und Arbeiten</h2>
@@ -232,7 +232,7 @@
           sowie die darin realisierten Projekte und Praxisarbeiten dokumentiert:
         </p>
 
-        <!-- Bachelor-Studium (BFH) -->
+        <!-- Stufe: Bachelor BFH -->
         <div class="education-stage">
           <div class="stage-header">
             <h3>B.Sc. Digital Business und AI – Berner Fachhochschule (BFH)</h3>
@@ -244,7 +244,7 @@
           <nav id="bfh-pagination" class="pagination" aria-label="Seitennavigation BFH Module"></nav>
         </div>
 
-        <!-- Höhere Fachschule (HFTM) -->
+        <!-- Stufe: Höhere Fachschule HFTM -->
         <div class="education-stage">
           <div class="stage-header">
             <h3>Dipl. Wirtschaftsinformatiker HF – HFTM</h3>
@@ -256,7 +256,7 @@
           <nav id="hftm-pagination" class="pagination" aria-label="Seitennavigation HFTM Module"></nav>
         </div>
 
-        <!-- Berufslehre (EFZ) -->
+        <!-- Stufe: Berufslehre EFZ -->
         <div class="education-stage">
           <div class="stage-header">
             <h3>Informatiker EFZ (Systemtechnik) – Berufslehre</h3>
@@ -271,7 +271,7 @@
       </div>
     </section>
 
-    <!-- 4. UNTERANSICHT: PROJEKTE (GITHUB API + PRIVATE PROJEKTE) -->
+    <!-- 4. ANSICHT: PROJEKTE -->
     <section id="projects" class="section view-section hidden">
       <div class="container">
         <h2>Projekte</h2>
@@ -280,7 +280,7 @@
           und weiteren Projekten, die aus einer lokalen JSON-Datei geladen werden:
         </p>
 
-        <!-- data-source muss exakt den Filter-Werten in js/api.js entsprechen -->
+        <!-- data-source muss genau den Filterwerten in js/api.js entsprechen -->
         <div id="project-filters" class="chart-filters">
           <button type="button" class="filter-btn is-active" data-source="all">Alle</button>
           <button type="button" class="filter-btn" data-source="github">GitHub (Live API)</button>
@@ -311,7 +311,7 @@
       </div>
     </section>
 
-    <!-- 5. UNTERANSICHT: KONTAKT -->
+    <!-- 5. ANSICHT: KONTAKT -->
     <section id="contact" class="section view-section hidden">
       <div class="container">
         <h2>Kontakt</h2>

@@ -3,23 +3,21 @@
 // ==========================================================================
 const GITHUB_USERNAME = 'emapint02';
 const CACHE_KEY = 'portfolio-github-cache';
-const CACHE_TIME_MS = 60 * 60 * 1000; // 1 Stunde in Millisekunden (3'600'000 ms)
+const CACHE_TIME_MS = 60 * 60 * 1000; // 1 Stunde
+const LOCAL_PROJECTS_URL = './data/projects.json';
+const GITHUB_SNAPSHOT_URL = './data/github-snapshot.json';
 
-// DOM-Elemente aus der index.html auswählen
 const profileBarElement = document.getElementById('github-profile-bar');
 const githubGridElement = document.getElementById('github-grid');
-
-const LOCAL_PROJECTS_URL = './data/projects.json';
-
-const localGridElement = document.getElementById('local-projects-grid');
 const githubGroupElement = document.getElementById('github-projects-group');
+const localGridElement = document.getElementById('local-projects-grid');
 const localGroupElement = document.getElementById('local-projects-group');
 
 // ==========================================================================
-// 2. ZWISCHENSPEICHERUNG IM BROWSER (LOCALSTORAGE CACHING)
+// 2. CACHE IM LOCALSTORAGE
 // ==========================================================================
 
-// Speichert die abgerufenen GitHub-Daten zusammen mit einem Zeitstempel im localStorage
+// Speichert die GitHub-Daten mit Zeitstempel
 function saveCachedData(userData, reposData) {
   const cacheObject = {
     timestamp: Date.now(),
@@ -30,8 +28,8 @@ function saveCachedData(userData, reposData) {
   localStorage.setItem(CACHE_KEY, JSON.stringify(cacheObject));
 }
 
-// Liefert den Cache, wenn er jünger als 1 Stunde ist.
-// Mit allowExpired = true auch einen abgelaufenen Stand (Fallback bei API-Fehlern).
+// Liefert den Cache, solange er jünger als 1 Stunde ist
+// Mit allowExpired = true auch einen abgelaufenen Cache als Fallback
 function getCachedData(allowExpired = false) {
   try {
     const rawCache = localStorage.getItem(CACHE_KEY);
@@ -42,21 +40,21 @@ function getCachedData(allowExpired = false) {
     const isFresh = Date.now() - cacheObject.timestamp < CACHE_TIME_MS;
     return isFresh || allowExpired ? cacheObject : null;
   } catch (error) {
-    // Defekter Cache-Inhalt oder blockierter localStorage
+    // Defekter Cache oder blockierter localStorage
     return null;
   }
 }
 
 
 // ==========================================================================
-// 3. DATENABRUFE ÜBER DIE GITHUB REST API
+// 3. DATEN LADEN
 // ==========================================================================
 async function fetchGitHubData() {
   const userUrl = `https://api.github.com/users/${GITHUB_USERNAME}`;
   const reposUrl = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated`;
 
   const userResponse = await fetch(userUrl);
-  // fetch() wirft bei HTTP 403/404 keinen Fehler, daher Status explizit prüfen
+  // fetch() wirft bei HTTP 403 oder 404 keinen Fehler, deshalb den Status prüfen
   if (!userResponse.ok) {
     throw new Error(`GitHub User API Fehler: HTTP ${userResponse.status}`);
   }
@@ -74,10 +72,10 @@ async function fetchGitHubData() {
   };
 }
 
-// Statischer Snapshot im Repo als letzte Rückfallebene
+// Snapshot aus dem Repo als letzter Fallback, ohne Rate-Limit
 async function fetchGitHubSnapshot() {
   try {
-    const response = await fetch('./data/github-snapshot.json');
+    const response = await fetch(GITHUB_SNAPSHOT_URL);
     return response.ok ? await response.json() : null;
   } catch (error) {
     return null;
@@ -94,7 +92,7 @@ async function fetchLocalProjects() {
 
 
 // ==========================================================================
-// 4. DARSTELLUNG DER PROFIL-LEISTE UND REPOSITORY-KARTEN (DOM)
+// 4. PROFIL-LEISTE UND KARTEN
 // ==========================================================================
 function renderProfileBar(user) {
   profileBarElement.textContent = '';
@@ -123,7 +121,7 @@ function renderRepoCards(repos) {
 
     const contentDiv = document.createElement('div');
 
-    // h4 statt h3, da die übergeordnete Projektgruppe bereits ein h3 nutzt
+    // h4, weil die Projektgruppe darüber schon ein h3 hat
     const title = document.createElement('h4');
     title.textContent = repo.name;
 
@@ -197,7 +195,7 @@ function renderLocalCards(projects) {
 }
 
 // ==========================================================================
-// 5. FILTER-STEUERUNG UND INITIALISIERUNG
+// 5. FILTER UND INITIALISIERUNG
 // ==========================================================================
 function initProjectFilters() {
   const filterButtons = document.querySelectorAll('#project-filters .filter-btn');
@@ -213,7 +211,7 @@ function initProjectFilters() {
       const showGitHub = source === 'all' || source === 'github';
       const showLocal = source === 'all' || source === 'local';
 
-      // classList.toggle(klasse, bedingung): true setzt .hidden, false entfernt es
+      // toggle() mit Bedingung setzt die Klasse bei true und entfernt sie bei false
       githubGroupElement.classList.toggle('hidden', !showGitHub);
       localGroupElement.classList.toggle('hidden', !showLocal);
     });
@@ -237,7 +235,7 @@ async function loadGitHubProjects() {
   } catch (error) {
     console.error('Fehler beim Abrufen der GitHub-Daten:', error);
 
-    // Fallback bei Rate-Limit (HTTP 403) oder Netzwerkfehler: alter Cache, sonst Snapshot
+    // Bei Rate-Limit oder Netzwerkfehler zuerst den alten Cache zeigen, sonst den Snapshot
     const fallback = getCachedData(true) || await fetchGitHubSnapshot();
     if (fallback !== null) {
       renderProfileBar(fallback.user);

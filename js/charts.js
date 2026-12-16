@@ -1,7 +1,7 @@
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
 
 // ==========================================================================
-// 1. SKILL-DATEN UND FILTER-STATE
+// 1. SKILL-DATEN UND AKTIVER FILTER
 // ==========================================================================
 const skillsData = [
   {
@@ -50,19 +50,19 @@ let activeCategory = 'Alle';
 
 
 // ==========================================================================
-// 2. D3.JS BALKENDIAGRAMM RENDERN
+// 2. BALKENDIAGRAMM ZEICHNEN
 // ==========================================================================
 export function renderSkillsChart() {
   const container = d3.select('#skills-chart');
 
-  // Leer oder versteckt (Breite 0): nichts zeichnen
+  // Nichts zeichnen, wenn der Container fehlt oder versteckt ist
   if (container.empty() || container.node().clientWidth === 0) {
     return;
   }
 
   container.html('');
 
-  // Original-Array bleibt unverändert, damit beim Zurückwechseln auf "Alle" nichts verloren geht
+  // filter() erzeugt ein neues Array, skillsData bleibt für "Alle" vollständig
   let filteredSkills = skillsData;
   if (activeCategory !== 'Alle') {
     filteredSkills = skillsData.filter(function (skill) {
@@ -74,17 +74,17 @@ export function renderSkillsChart() {
     .append('div')
     .attr('class', 'chart-tooltip');
 
-  // Echte Containerbreite statt fixer 700px: Schrift bleibt auf Mobile lesbar
+  // Echte Containerbreite statt fixer 700px, damit die Schrift auf Mobile lesbar bleibt
   const boxStyles = getComputedStyle(container.node());
   const width = container.node().clientWidth
     - parseFloat(boxStyles.paddingLeft)
     - parseFloat(boxStyles.paddingRight);
   const isNarrow = width < 500;
   const margin = { top: 20, right: 24, bottom: 35, left: isNarrow ? 135 : 165 };
-  // Dynamische Höhe, damit gefilterte Balken nicht übermässig gestreckt werden
+  // Höhe wächst mit der Anzahl Balken, damit gefilterte Balken nicht gestreckt werden
   const height = filteredSkills.length * 42 + margin.top + margin.bottom;
 
-  // Skalierung über viewBox, damit das SVG auch auf Mobile ohne Overflow passt
+  // viewBox in echter Pixelbreite, damit 12px Schrift auch 12px gross bleibt
   const svg = container
     .append('svg')
     .attr('viewBox', `0 0 ${width} ${height}`)
@@ -114,7 +114,7 @@ export function renderSkillsChart() {
     .domain(['Cloud & Container', 'IaC & Automation', 'Linux & Monitoring'])
     .range(['var(--chart-cloud)', 'var(--chart-iac)', 'var(--chart-linux)']);
 
-  // Events vor .transition() binden (D3-Transitions unterstützen kein .on()); Startbreite 0 für Einblend-Animation
+  // Events vor .transition() binden, weil Transitions kein .on() kennen
   chartGroup
     .selectAll('.skill-bar')
     .data(filteredSkills)
@@ -122,10 +122,11 @@ export function renderSkillsChart() {
     .attr('class', 'skill-bar')
     .attr('x', 0)
     .attr('y', (d) => yScale(d.name))
+    // Startbreite 0 für die Einblend-Animation
     .attr('width', 0)
     .attr('height', yScale.bandwidth())
     .attr('rx', 6)
-    // style() statt attr(): var() in SVG-Attributen ist nicht in jedem Browser garantiert
+    // style() statt attr(), weil var() in SVG-Attributen nicht überall funktioniert
     .style('fill', (d) => colorScale(d.category))
     .on('mouseenter', (event, d) => {
       tooltip
@@ -133,7 +134,7 @@ export function renderSkillsChart() {
         .text(`${d.name} (${d.category}): ${d.level}%`);
     })
     .on('mousemove', (event) => {
-      // Mauskoordinaten relativ zur .chart-box (scroll-sicher)
+      // Mausposition relativ zur .chart-box, stimmt auch nach dem Scrollen
       const [x, y] = d3.pointer(event, container.node());
       // Tooltip nicht über den rechten Rand der Box hinausschieben
       tooltip.style('left', '0px');
@@ -168,12 +169,12 @@ export function renderSkillsChart() {
 
 
 // ==========================================================================
-// 3. FILTER-BUTTONS AKTIVIEREN
+// 3. FILTER UND GRÖSSENÄNDERUNG
 // ==========================================================================
 
-// Einmalig beim Start aufrufen, damit sich keine Event-Listener stapeln
+// Nur einmal aufrufen, sonst stapeln sich die Event-Listener
 export function initSkillFilters() {
-  // Bei Grössenänderung neu zeichnen (entprellt, max. alle 200 ms)
+  // Bei Grössenänderung neu zeichnen, erst 200 ms nach der letzten Änderung
   let resizeTimer;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);

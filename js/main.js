@@ -1,7 +1,7 @@
 import { initProjects } from './api.js';
 
 // ==========================================================================
-// 1. DARK / LIGHT MODE UMSCHALTER
+// 1. DARK UND LIGHT MODE
 // ==========================================================================
 const themeToggleBtn = document.getElementById('theme-toggle');
 const htmlElement = document.documentElement;
@@ -24,7 +24,7 @@ themeToggleBtn.addEventListener('click', function () {
 
 
 // ==========================================================================
-// 2. NAVIGATION UND WECHSEL ZWISCHEN UNTERANSICHTEN (SUBPAGES)
+// 2. NAVIGATION ZWISCHEN DEN ANSICHTEN
 // ==========================================================================
 const menuToggleBtn = document.getElementById('menu-toggle');
 const mainNav = document.getElementById('main-nav');
@@ -33,12 +33,12 @@ const navLinks = document.querySelectorAll('.nav-link');
 
 menuToggleBtn.addEventListener('click', function () {
   const isOpen = mainNav.classList.toggle('is-open');
-  // Screenreader erfahren, ob das Menü offen ist
+  // aria-expanded sagt Screenreadern, ob das Menü offen ist
   menuToggleBtn.setAttribute('aria-expanded', String(isOpen));
 });
 
-// D3 erst laden, wenn die Skills-Ansicht geöffnet wird (Lazy Loading).
-// Fällt das CDN aus, funktioniert der Rest der Seite trotzdem.
+// Lädt D3 erst beim ersten Öffnen der Skills-Ansicht
+// Fällt das CDN aus, bleibt der Rest der Seite bedienbar
 let chartsModulePromise = null;
 
 function loadCharts() {
@@ -80,7 +80,7 @@ function showSection(targetId) {
   menuToggleBtn.setAttribute('aria-expanded', 'false');
   window.scrollTo(0, 0);
 
-  // Erst bei Sichtbarkeit rendern, sonst läuft die Balken-Animation unsichtbar im Hintergrund ab
+  // Erst zeichnen, wenn die Ansicht sichtbar ist, sonst läuft die Animation unbemerkt ab
   if (targetId === 'experience') {
     loadCharts().then(function (chartsModule) {
       if (chartsModule) {
@@ -95,7 +95,7 @@ viewTriggers.forEach(function (trigger) {
   trigger.addEventListener('click', function (event) {
     event.preventDefault();
     const targetId = trigger.getAttribute('data-target');
-    // Hash in die URL schreiben: Deep-Links und Browser-Zurück funktionieren
+    // Hash in die URL schreiben, damit Deep-Links und der Zurück-Button funktionieren
     if (location.hash !== '#' + targetId) {
       history.pushState(null, '', '#' + targetId);
     }
@@ -103,11 +103,11 @@ viewTriggers.forEach(function (trigger) {
   });
 });
 
-// Ansicht passend zur URL anzeigen (z. B. .../#projects)
+// Zeigt die Ansicht passend zum Hash in der URL, z. B. #projects
 function showSectionFromHash() {
   const targetId = location.hash.slice(1) || 'about';
   const target = document.getElementById(targetId);
-  // Nur echte Unterseiten umschalten (der Skip-Link #main-content bleibt unberührt)
+  // Nur Ansichten umschalten, damit der Skip-Link #main-content weiter funktioniert
   if (target && target.classList.contains('view-section')) {
     showSection(targetId);
   }
@@ -117,7 +117,7 @@ window.addEventListener('popstate', showSectionFromHash);
 
 
 // ==========================================================================
-// 3. AUSBILDUNGEN, MODULE UND ARBEITEN (PRO STUFE MIT EIGENER PAGINATION)
+// 3. AUSBILDUNGEN MIT PAGINATION
 // ==========================================================================
 const bfhModules = [
   {
@@ -233,7 +233,7 @@ const efzModules = [
   }
 ];
 
-// Kapselt currentPage pro Bildungsstufe via Closure, damit alle 3 Stufen unabhängig blättern
+// Jede Stufe hat ihr eigenes currentPage in der Closure und blättert unabhängig
 function setupStagePagination(gridId, paginationId, modulesArray) {
   const gridElement = document.getElementById(gridId);
   const paginationElement = document.getElementById(paginationId);
@@ -332,6 +332,10 @@ function setupStagePagination(gridId, paginationId, modulesArray) {
   renderStage();
 }
 
+
+// ==========================================================================
+// 4. INITIALISIERUNG
+// ==========================================================================
 setupStagePagination('bfh-grid', 'bfh-pagination', bfhModules);
 setupStagePagination('hftm-grid', 'hftm-pagination', hftmModules);
 setupStagePagination('efz-grid', 'efz-pagination', efzModules);
