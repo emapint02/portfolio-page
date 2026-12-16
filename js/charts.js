@@ -112,7 +112,7 @@ export function renderSkillsChart() {
   // Feste Domain mit allen Kategorien, damit Farben beim Filtern stabil bleiben
   const colorScale = d3.scaleOrdinal()
     .domain(['Cloud & Container', 'IaC & Automation', 'Linux & Monitoring'])
-    .range(['var(--accent-purple)', 'var(--accent-orange)', 'var(--accent-yellow)']);
+    .range(['var(--chart-cloud)', 'var(--chart-iac)', 'var(--chart-linux)']);
 
   // Events vor .transition() binden (D3-Transitions unterstützen kein .on()); Startbreite 0 für Einblend-Animation
   chartGroup
