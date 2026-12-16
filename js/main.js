@@ -52,7 +52,9 @@ const allSections = document.querySelectorAll('.view-section');
 const navLinks = document.querySelectorAll('.nav-link');
 
 menuToggleBtn.addEventListener('click', function () {
-  mainNav.classList.toggle('is-open');
+  const isOpen = mainNav.classList.toggle('is-open');
+  // Screenreader erfahren, ob das Menü offen ist
+  menuToggleBtn.setAttribute('aria-expanded', String(isOpen));
 });
 
 function showSection(targetId) {
@@ -67,12 +69,15 @@ function showSection(targetId) {
   navLinks.forEach(function (link) {
     if (link.getAttribute('data-target') === targetId) {
       link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
     } else {
       link.classList.remove('active');
+      link.removeAttribute('aria-current');
     }
   });
 
   mainNav.classList.remove('is-open');
+  menuToggleBtn.setAttribute('aria-expanded', 'false');
   window.scrollTo(0, 0);
 
   // Erst bei Sichtbarkeit rendern, sonst läuft die Balken-Animation unsichtbar im Hintergrund ab

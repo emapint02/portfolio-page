@@ -25,9 +25,9 @@
     <div class="container header-inner">
       <a href="#about" class="logo" data-target="about">&lt;EP/&gt;</a>
 
-      <nav class="site-nav" id="main-nav">
+      <nav class="site-nav" id="main-nav" aria-label="Hauptnavigation">
         <ul class="nav-list">
-          <li><a href="#about" class="nav-link active" data-target="about">Über mich</a></li>
+          <li><a href="#about" class="nav-link active" data-target="about" aria-current="page">Über mich</a></li>
           <li><a href="#experience" class="nav-link" data-target="experience">Berufserfahrung und Skills</a></li>
           <li><a href="#education" class="nav-link" data-target="education">Ausbildungen</a></li>
           <li><a href="#projects" class="nav-link" data-target="projects">Projekte</a></li>
@@ -36,8 +36,8 @@
       </nav>
 
       <div class="header-actions">
-        <button id="theme-toggle" class="btn-icon" type="button" title="Design wechseln">🌙</button>
-        <button id="menu-toggle" class="menu-toggle" type="button">Menü</button>
+        <button id="theme-toggle" class="btn-icon" type="button" title="Design wechseln" aria-label="Farbschema wechseln">🌙</button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menü</button>
       </div>
     </div>
   </header>
