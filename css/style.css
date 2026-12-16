@@ -1,47 +1,49 @@
 /* ==========================================================================
    1. FARBEN FÜR DARK UND LIGHT MODE
    ========================================================================== */
+/* Palette: Creme #efe8dd, Teal #76abae, Anthrazit #303841, Orange #ff5722 */
 :root {
-  --bg-primary: #0f172a;
-  --bg-secondary: #1e293b;
-  --bg-header: rgba(15, 23, 42, 0.88);
-  --bg-badge: #0f172a;
-  --text-primary: #f1f5f9;
-  --text-muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-hover: #7dd3fc;
-  --accent-contrast: #0f172a;
-  --accent-warm: #fbbf24;
+  --bg-primary: #262c33;
+  --bg-secondary: #303841;
+  --bg-header: rgba(38, 44, 51, 0.9);
+  --bg-badge: #262c33;
+  --text-primary: #efe8dd;
+  --text-muted: #b9b2a6;
+  --accent: #76abae;
+  --accent-hover: #93c2c4;
+  --accent-contrast: #262c33;
+  --accent-warm: #ff5722;
   --accent-red: #f87171;
-  --border-color: #334155;
-  --card-shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+  --border-color: #444e5a;
+  --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   --radius: 10px;
 
   /* Farben der Skill-Kategorien im Diagramm, geprüft auf Farbsehschwäche */
-  --chart-cloud: #338ced;
-  --chart-iac: #d28e05;
-  --chart-linux: #00a888;
+  --chart-cloud: #1ea7aa;
+  --chart-iac: #ee5a2a;
+  --chart-linux: #9a8ae6;
 }
 
+/* Teal und Orange sind im Light Mode dunkler, damit der Kontrast auf Creme reicht */
 html[data-theme="light"] {
-  --bg-primary: #f8fafc;
-  --bg-secondary: #ffffff;
-  --bg-header: rgba(255, 255, 255, 0.88);
-  --bg-badge: #f1f5f9;
-  --text-primary: #0f172a;
-  --text-muted: #475569;
-  --accent: #0369a1;
-  --accent-hover: #075985;
+  --bg-primary: #efe8dd;
+  --bg-secondary: #f8f4ee;
+  --bg-header: rgba(239, 232, 221, 0.9);
+  --bg-badge: #efe8dd;
+  --text-primary: #303841;
+  --text-muted: #5e6670;
+  --accent: #336e71;
+  --accent-hover: #285759;
   --accent-contrast: #ffffff;
-  --accent-warm: #b45309;
-  --accent-red: #dc2626;
-  --border-color: #e2e8f0;
-  --card-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --accent-warm: #d84315;
+  --accent-red: #b91c1c;
+  --border-color: #ddd3c3;
+  --card-shadow: 0 2px 10px rgba(48, 56, 65, 0.08);
 
   /* Farben der Skill-Kategorien im Light Mode */
-  --chart-cloud: #257de0;
-  --chart-iac: #c27803;
-  --chart-linux: #00a383;
+  --chart-cloud: #008f93;
+  --chart-iac: #d9481a;
+  --chart-linux: #7b68d6;
 }
 
 /* ==========================================================================
@@ -357,7 +359,6 @@ summary:focus-visible {
 .timeline {
   list-style: none;
   position: relative;
-  max-width: 860px;
   margin-top: 1.5rem;
   padding-left: 2rem;
 }
