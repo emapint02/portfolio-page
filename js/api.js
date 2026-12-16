@@ -30,19 +30,20 @@ function saveCachedData(userData, reposData) {
   localStorage.setItem(CACHE_KEY, JSON.stringify(cacheObject));
 }
 
-// Prüft, ob gültige und nicht abgelaufene Daten im localStorage vorhanden sind
-function getCachedData() {
-  if (localStorage.getItem(CACHE_KEY) === null) {
-    return null;
-  } else {
-    const cacheObject = JSON.parse(localStorage.getItem(CACHE_KEY));
-
-    // Prüfen, ob der Cache jünger als 1 Stunde (CACHE_TIME_MS) ist
-    if (Date.now() - cacheObject.timestamp < CACHE_TIME_MS) {
-      return cacheObject;
-    } else {
+// Liefert den Cache, wenn er jünger als 1 Stunde ist.
+// Mit allowExpired = true auch einen abgelaufenen Stand (Fallback bei API-Fehlern).
+function getCachedData(allowExpired = false) {
+  try {
+    const rawCache = localStorage.getItem(CACHE_KEY);
+    if (rawCache === null) {
       return null;
     }
+    const cacheObject = JSON.parse(rawCache);
+    const isFresh = Date.now() - cacheObject.timestamp < CACHE_TIME_MS;
+    return isFresh || allowExpired ? cacheObject : null;
+  } catch (error) {
+    // Defekter Cache-Inhalt oder blockierter localStorage
+    return null;
   }
 }
 
@@ -71,6 +72,16 @@ async function fetchGitHubData() {
     user: userData,
     repos: reposData
   };
+}
+
+// Statischer Snapshot im Repo als letzte Rückfallebene
+async function fetchGitHubSnapshot() {
+  try {
+    const response = await fetch('./data/github-snapshot.json');
+    return response.ok ? await response.json() : null;
+  } catch (error) {
+    return null;
+  }
 }
 
 async function fetchPrivateProjects() {
@@ -225,6 +236,20 @@ async function loadGitHubProjects() {
     renderRepoCards(data.repos);
   } catch (error) {
     console.error('Fehler beim Abrufen der GitHub-Daten:', error);
+
+    // Fallback bei Rate-Limit (HTTP 403) oder Netzwerkfehler: alter Cache, sonst Snapshot
+    const fallback = getCachedData(true) || await fetchGitHubSnapshot();
+    if (fallback !== null) {
+      renderProfileBar(fallback.user);
+      renderRepoCards(fallback.repos);
+
+      const hint = document.createElement('p');
+      hint.className = 'loading-text';
+      hint.textContent = 'Live-API gerade nicht erreichbar. Angezeigt wird ein gespeicherter Stand.';
+      profileBarElement.appendChild(hint);
+      return;
+    }
+
     profileBarElement.textContent = '';
 
     const errorText = document.createElement('p');

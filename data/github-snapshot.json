@@ -1,0 +1,16 @@
+{
+  "user": {
+    "login": "emapint02",
+    "public_repos": 1,
+    "followers": 0,
+    "html_url": "https://github.com/emapint02"
+  },
+  "repos": [
+    {
+      "name": "portfolio-page",
+      "description": "Persönliche Portfolio-Webseite (BFH Web Engineering) – HTML5, CSS3, Vanilla JS, GitHub REST API & D3.js",
+      "stargazers_count": 0,
+      "html_url": "https://github.com/emapint02/portfolio-page"
+    }
+  ]
+}
