@@ -264,14 +264,18 @@ function setupStagePagination(gridId, paginationId, modulesArray) {
       const description = document.createElement('p');
       description.textContent = item.description;
 
-      const projectBox = document.createElement('div');
+      // Eingeklappt, damit die Karten kurz bleiben
+      const projectBox = document.createElement('details');
       projectBox.className = 'module-project';
 
-      const projectLabel = document.createElement('strong');
-      projectLabel.textContent = 'Projekt / Erfahrung:';
+      const projectLabel = document.createElement('summary');
+      projectLabel.textContent = 'Projekt und Erfahrung';
+
+      const projectText = document.createElement('p');
+      projectText.textContent = item.project;
 
       projectBox.appendChild(projectLabel);
-      projectBox.appendChild(document.createTextNode(item.project));
+      projectBox.appendChild(projectText);
 
       contentDiv.appendChild(title);
       contentDiv.appendChild(semester);
