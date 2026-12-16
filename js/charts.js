@@ -1,4 +1,3 @@
-// Feste Version statt @7: kein ungeprüftes Update aus dem CDN (OWASP A06/A08)
 import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm';
 
 // ==========================================================================
