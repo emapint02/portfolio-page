@@ -277,14 +277,14 @@
         <h2>Projekte</h2>
         <p>
           Kombination aus meinen öffentlichen <strong>GitHub-Repositories (Live API)</strong>
-          und ausgewählten privaten Projekten aus einer lokalen JSON-Datenquelle:
+          und weiteren Projekten, die aus einer lokalen JSON-Datei geladen werden:
         </p>
 
         <!-- data-source muss exakt den Filter-Werten in js/api.js entsprechen -->
         <div id="project-filters" class="chart-filters">
           <button type="button" class="filter-btn is-active" data-source="all">Alle</button>
           <button type="button" class="filter-btn" data-source="github">GitHub (Live API)</button>
-          <button type="button" class="filter-btn" data-source="private">Private Projekte</button>
+          <button type="button" class="filter-btn" data-source="local">Weitere Projekte</button>
         </div>
 
         <div id="github-projects-group" class="project-group">
@@ -300,12 +300,12 @@
           </div>
         </div>
 
-        <div id="private-projects-group" class="project-group">
-          <h3>Private Projekte</h3>
-          <p>Weitere Praxis- und Homelab-Projekte ohne öffentliches GitHub-Repository.</p>
+        <div id="local-projects-group" class="project-group">
+          <h3>Weitere Projekte</h3>
+          <p>Projekte aus Studium, Beruf und Freizeit ohne öffentliches Repository.</p>
 
-          <div id="private-projects-grid" class="projects-grid">
-            <p class="loading-text">Lade private Projekte...</p>
+          <div id="local-projects-grid" class="projects-grid">
+            <p class="loading-text">Lade weitere Projekte...</p>
           </div>
         </div>
       </div>

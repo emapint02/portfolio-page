@@ -1,5 +1,16 @@
 [
   {
+    "title": "IDP as a Service: Internal Developer Platform",
+    "description": "Konzept und Bewertung einer Internal Developer Platform nach dem Ansatz «Platform as a Product». Grundlage sind Requirements Engineering, Qualitätskriterien nach ISO/IEC 25010 und FinOps. Ergebnis ist ein praxisnahes Plattform- und Betriebskonzept zwischen Cloud-Architektur und Wirtschaftlichkeit.",
+    "tags": [
+      "Platform Engineering",
+      "IDP",
+      "Requirements Engineering",
+      "FinOps"
+    ],
+    "status": "HF-Diplomarbeit (HFTM) · Abgeschlossen"
+  },
+  {
     "title": "Leasing Cockpit – Kilometer-Tracker (Android)",
     "description": "Selbst entwickelte Android-App zur Überwachung eines jährlichen Leasing-Kilometerbudgets. Berechnet das laufende Wochen- und Soll-Budget automatisch und zeigt auf einen Blick, ob man im Plan liegt.",
     "tags": [
@@ -7,6 +18,17 @@
       "Mobile App",
       "Utility"
     ],
-    "status": "Abgeschlossen"
+    "status": "Eigenes Projekt · Abgeschlossen"
+  },
+  {
+    "title": "Kubernetes-PoC mit VMware Tanzu Community Edition",
+    "description": "Evaluation und Aufbau eines Proof of Concept zur Bereitstellung und Verwaltung von Kubernetes-Clustern auf bestehender VMware-Infrastruktur. Planung, Umsetzung, Dokumentation und Präsentation in Eigenverantwortung.",
+    "tags": [
+      "Kubernetes",
+      "VMware Tanzu",
+      "Virtualisierung",
+      "Proof of Concept"
+    ],
+    "status": "IPA (Informatiker EFZ) · Abgeschlossen"
   }
 ]

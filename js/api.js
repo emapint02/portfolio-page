@@ -9,11 +9,11 @@ const CACHE_TIME_MS = 60 * 60 * 1000; // 1 Stunde in Millisekunden (3'600'000 ms
 const profileBarElement = document.getElementById('github-profile-bar');
 const githubGridElement = document.getElementById('github-grid');
 
-const PRIVATE_PROJECTS_URL = './data/projects.json';
+const LOCAL_PROJECTS_URL = './data/projects.json';
 
-const privateGridElement = document.getElementById('private-projects-grid');
+const localGridElement = document.getElementById('local-projects-grid');
 const githubGroupElement = document.getElementById('github-projects-group');
-const privateGroupElement = document.getElementById('private-projects-group');
+const localGroupElement = document.getElementById('local-projects-group');
 
 // ==========================================================================
 // 2. ZWISCHENSPEICHERUNG IM BROWSER (LOCALSTORAGE CACHING)
@@ -84,8 +84,8 @@ async function fetchGitHubSnapshot() {
   }
 }
 
-async function fetchPrivateProjects() {
-  const response = await fetch(PRIVATE_PROJECTS_URL);
+async function fetchLocalProjects() {
+  const response = await fetch(LOCAL_PROJECTS_URL);
   if (!response.ok) {
     throw new Error(`Lokale Projekt-JSON Fehler: HTTP ${response.status}`);
   }
@@ -157,8 +157,8 @@ function renderRepoCards(repos) {
   });
 }
 
-function renderPrivateCards(projects) {
-  privateGridElement.textContent = '';
+function renderLocalCards(projects) {
+  localGridElement.textContent = '';
 
   projects.forEach(function (project) {
     const card = document.createElement('article');
@@ -192,7 +192,7 @@ function renderPrivateCards(projects) {
 
     card.appendChild(contentDiv);
     card.appendChild(metaDiv);
-    privateGridElement.appendChild(card);
+    localGridElement.appendChild(card);
   });
 }
 
@@ -211,11 +211,11 @@ function initProjectFilters() {
 
       const source = button.getAttribute('data-source');
       const showGitHub = source === 'all' || source === 'github';
-      const showPrivate = source === 'all' || source === 'private';
+      const showLocal = source === 'all' || source === 'local';
 
       // classList.toggle(klasse, bedingung): true setzt .hidden, false entfernt es
       githubGroupElement.classList.toggle('hidden', !showGitHub);
-      privateGroupElement.classList.toggle('hidden', !showPrivate);
+      localGroupElement.classList.toggle('hidden', !showLocal);
     });
   });
 }
@@ -261,23 +261,23 @@ async function loadGitHubProjects() {
   }
 }
 
-async function loadPrivateProjects() {
+async function loadLocalProjects() {
   try {
-    const projects = await fetchPrivateProjects();
-    renderPrivateCards(projects);
+    const projects = await fetchLocalProjects();
+    renderLocalCards(projects);
   } catch (error) {
-    console.error('Fehler beim Laden der privaten Projekte:', error);
-    privateGridElement.textContent = '';
+    console.error('Fehler beim Laden der weiteren Projekte:', error);
+    localGridElement.textContent = '';
 
     const errorText = document.createElement('p');
     errorText.className = 'error-message';
-    errorText.textContent = 'Private Projekte konnten nicht geladen werden.';
-    privateGridElement.appendChild(errorText);
+    errorText.textContent = 'Weitere Projekte konnten nicht geladen werden.';
+    localGridElement.appendChild(errorText);
   }
 }
 
 export function initProjects() {
   initProjectFilters();
   loadGitHubProjects();
-  loadPrivateProjects();
+  loadLocalProjects();
 }
