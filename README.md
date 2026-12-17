@@ -92,3 +92,15 @@ http-serve
 | **5. D3.js & Inhalte** | Interaktives Skill-Diagramm sowie Befüllung aller Projekte & Module | 🟢 Abgeschlossen |
 | **6. Design-Feinschliff & QA** | Tablet-Breakpoint, visuelles Finetuning und finale Abnahme | 🟢 Abgeschlossen |
 | **7. Review & Robustheit** | Deep-Links, Fallbacks für API und CDN, Performance, Barrierefreiheit, Kontakt ohne Formular | 🟢 Abgeschlossen |
+
+---
+
+## Einsatz von KI
+
+Für diese Seite habe ich mit zwei KI-Werkzeugen gearbeitet: Claude (Anthropic) und Google Gemini.
+
+* **Von mir:** Themen, Inhalte, Aufbau und alle Entscheidungen. Ich habe festgelegt, was umgesetzt wird und wie.
+* **Mit KI:** Code-Teilumsetzung, Code-Reviews und Erklärungen zu Konzepten und Code.
+* **Lernen mit KI:** Gemini hat mir immer wieder Aufgaben in die Codeblöcke eingebaut. Diese Stellen habe ich selbst programmiert, um die Technik zu verstehen und mein Wissen zu verbessern. 
+* **Review und Feinschliff:** Mit Claude habe ich die Seite gegen die Bewertungskriterien geprüft und Verbesserungen umgesetzt, zum Beispiel bei Barrierefreiheit, Fallbacks, Performance und Teilen der Dokumentation. 
+* **Kontrolle:** Jede Änderung habe ich geprüft, getestet und selbst committet.
