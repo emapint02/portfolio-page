@@ -6,7 +6,16 @@ import { initProjects } from './api.js';
 const themeToggleBtn = document.getElementById('theme-toggle');
 const htmlElement = document.documentElement;
 
-const savedTheme = localStorage.getItem('portfolio-theme');
+// Gesperrter localStorage wirft einen Fehler und würde sonst das ganze Skript stoppen
+function readSavedTheme() {
+  try {
+    return localStorage.getItem('portfolio-theme');
+  } catch (error) {
+    return null;
+  }
+}
+
+const savedTheme = readSavedTheme();
 if (savedTheme) {
   htmlElement.setAttribute('data-theme', savedTheme);
   themeToggleBtn.textContent = savedTheme === 'light' ? '☀️' : '🌙';
@@ -19,7 +28,11 @@ themeToggleBtn.addEventListener('click', function () {
   htmlElement.setAttribute('data-theme', nextTheme);
   themeToggleBtn.textContent = nextTheme === 'light' ? '☀️' : '🌙';
 
-  localStorage.setItem('portfolio-theme', nextTheme);
+  try {
+    localStorage.setItem('portfolio-theme', nextTheme);
+  } catch (error) {
+    // Ohne Speicher gilt das Farbschema nur bis zum Neuladen
+  }
 });
 
 

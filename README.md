@@ -18,7 +18,7 @@ Die Seite dient als digitale Visitenkarte, stellt meinen Hintergrund als **Cloud
 ## Umgesetzte Features & Architektur
 
 * **Statisches Hosting:** Reines HTML5, CSS3 und modulares Vanilla JavaScript (ES6 Modules) ohne Build-Overhead
-* **Design & UX:** Clean Slate Dark Mode & Light Mode über CSS Custom Properties (gespeichert im `localStorage`), Subpage-Navigation und responsives Layout (Flexbox & CSS Grid)
+* **Design & UX:** Eigene Farbpalette mit Dark Mode & Light Mode über CSS Custom Properties (gespeichert im `localStorage`), Subpage-Navigation und responsives Layout (Flexbox & CSS Grid)
 * **Komplexe Datenintegration:** Kombination aus **GitHub REST API** (inkl. `localStorage`-Caching mit 1h-TTL und `response.ok`-Fehlerbehandlung) und lokaler JSON-Datenquelle (`data/projects.json`) mit Quellen-Filter, Fallback bei API-Fehlern
 * **D3.js Visualisierung:** Interaktives Skill-Balkendiagramm mit Kategorie-Filtern, Hover-Tooltip und Balken-Animation
 * **Navigation & Pagination:** Unteransichten mit Deep-Links und Browser-Zurück sowie unabhängige Pagination pro Bildungsstufe (BFH, HFTM, EFZ)

@@ -25,7 +25,11 @@ function saveCachedData(userData, reposData) {
     repos: reposData
   };
 
-  localStorage.setItem(CACHE_KEY, JSON.stringify(cacheObject));
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(cacheObject));
+  } catch (error) {
+    // Ohne Speicher läuft die Seite weiter, nur ohne Cache
+  }
 }
 
 // Liefert den Cache, solange er jünger als 1 Stunde ist
